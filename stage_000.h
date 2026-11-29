@@ -37,7 +37,7 @@ SOFTWARE.
 */
 #pragma once
 
-void InitializeStage_000(void);
-void FinalizeStage_000(void);
-void UpdateStage_000(void);
-void DrawStage_000(void);
+//void InitializeStage_000(void);
+//void FinalizeStage_000(void);
+//void UpdateStage_000(void);
+//void DrawStage_000(void);

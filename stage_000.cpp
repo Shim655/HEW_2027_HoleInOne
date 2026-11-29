@@ -35,6 +35,9 @@ SOFTWARE.
 *
 * +-------------------------------------+
 */
+
+/*
+
 #include <box2d.h>
 #include "main.h"
 #include "sprite.h"
@@ -293,3 +296,5 @@ void Run(void)
 		gimmick->Update(g_worldId);
 	}
 }
+
+*/

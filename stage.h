@@ -1,4 +1,3 @@
-#pragma once
 //Box2Dライブラリーライセンス
 /*
 MIT License
@@ -40,8 +39,31 @@ SOFTWARE.
 
 #include "StageData.h"
 
+enum class STAGE_STATE
+{
+	SETTING,
+	RUN,
+};
+
+//Box2DのWorldの外でWorld内の物体との当たり判定の結果を保存する構造体
+struct OverlapContext
+{
+	bool hit{ false };
+	Gimmick* gimmickOverlap{ nullptr };
+};
+
 
 void InitializeStage(STAGE_ID id);
 void FinalizeStage(void);
 void UpdateStage(void);
 void DrawStage(void);
+
+void DeleteGimmick(b2BodyId bodyId);
+void DeleteAllStageGimmicks(void);
+STAGE_STATE GetStageState(void);
+
+//セットしたギミックのポインターを返す
+Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotation, DirectX::XMFLOAT2 linearVelocity = { 0.0f,0.0f });
+
+//Box2DのWorldの外でWorld内の物体との当たり判定を取る。当たったギミックのぽいんたーを取得できる。
+OverlapContext CheckOverlap(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, float rotation);

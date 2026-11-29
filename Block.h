@@ -24,5 +24,5 @@ public:
 	void Draw() const override;
 
 private:
-
+	static constexpr DirectX::XMFLOAT2 BLOCK_SIZE = { 200.0f,50.0f };
 };

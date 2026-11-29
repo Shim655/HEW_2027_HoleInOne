@@ -1,0 +1,69 @@
+/*
+* +-------------------------------------+
+* File   : [Goal.cpp]
+* Author : 沈揆賢
+* Date   : 2026/11/28
+*
+*
+* ゴール
+* +-------------------------------------+
+*/
+#include "Goal.h"
+#include "main.h"
+#include "sprite.h"
+#include "color.h"
+using namespace DirectX;
+
+
+Goal::Goal(b2WorldId worldId, DirectX::XMFLOAT2 position, float rotation)
+	:Gimmick(GIMMICK_TYPE::GOAL)
+
+{
+	GameObject::SetPosition(position);
+	GameObject::SetRotation(rotation);
+	GameObject::SetRigidBody(worldId, b2_kinematicBody);//動かないオブジェクトに設定
+
+	//物理属性の設定
+	b2ShapeDef shape = b2DefaultShapeDef();
+	shape.density = 1.0f;//重さ
+	shape.material.friction = 0.0f;//摩擦
+	shape.material.restitution = 0.0f;//弾力
+	shape.enableContactEvents = true;//衝突判定をオンにする
+	shape.userData = this;//衝突判定用のデータ
+
+	//四角形に設定
+	b2Polygon boxPolygon = b2MakeBox(SIZE.x * 0.5f, SIZE.y * 0.5f);
+	GameObject::SetSize(SIZE);
+
+	const RigidBody* rigidBody = GameObject::GetRigidBody();
+	b2CreatePolygonShape(rigidBody->GetBodyID(), &shape, &boxPolygon);
+}
+
+void Goal::Initialize()
+{
+	GameObject::SetTextureId(L"Asset\\UI_Heart_Full.png");
+}
+
+void Goal::Finalize()
+{
+}
+
+void Goal::Update(b2WorldId worldId)
+{
+	const Gimmick* gimmickHit = HitCheck(worldId);
+	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
+	{
+		
+	}
+}
+
+void Goal::Draw() const
+{
+	const RigidBody* rigidBody = GameObject::GetRigidBody();
+
+	DrawSpriteScroll(
+		rigidBody->GetPosition(),
+		GameObject::GetSize(),
+		rigidBody->GetRotation(),
+		GameObject::GetTextureID());
+}

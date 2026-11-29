@@ -15,8 +15,13 @@
 enum class GIMMICK_TYPE
 {
 	BALL,
+	GOAL,
 	BLOCK,
 	JUMP,
+	SPLIT,
+	BALL_MIRROR,
+	WARP,
+	NUM_GIMMICKS
 };
 
 class Gimmick : public GameObject
@@ -33,14 +38,41 @@ public:
 	virtual void Finalize() = 0;
 	virtual void Update(b2WorldId worldId) = 0;
 	virtual void Draw() const = 0;
+	virtual void Reset(void) {};
 
-	bool CheckHitGimmick(b2WorldId worldId, GIMMICK_TYPE gimmickCheck);
+	//衝突したギミックのポインターを返す。衝突してない場合はnullptrを返す。
+	Gimmick* HitCheck(b2WorldId worldId);
+
+	void Destroy(void)
+	{
+		m_isDestroy = true;
+	}
+	void SetOriginal(bool isOriginal)
+	{
+		m_isOriginal = isOriginal;
+	}
+	void SetEnable(bool enable);
 
 	GIMMICK_TYPE GetGimmickType(void) const
 	{
 		return m_gimmickType;
 	}
+	bool GetIsDestroy(void) const
+	{
+		return m_isDestroy;
+	}
+	bool GetIsOriginal(void) const
+	{
+		return m_isOriginal;
+	}
+	bool GetEnable(void) const
+	{
+		return m_enable;
+	}
 
 private:
 	GIMMICK_TYPE m_gimmickType;
+	bool m_isDestroy{ false };
+	bool m_isOriginal{ true };
+	bool m_enable{ true };
 };

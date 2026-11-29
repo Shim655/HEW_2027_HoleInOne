@@ -10,8 +10,10 @@
 */
 #include "Gimmick.h"
 
-bool Gimmick::CheckHitGimmick(b2WorldId worldId, GIMMICK_TYPE gimmickCheck)
+Gimmick* Gimmick::HitCheck(b2WorldId worldId)
 {
+	const b2BodyId myBodyId = GameObject::GetRigidBody()->GetBodyID();
+
 	//Box2D‚ÌÕ“Ë”»’è‚ÌŒ‹‰Ê‚ğæ“¾
 	const b2ContactEvents event = b2World_GetContactEvents(worldId);
 
@@ -20,18 +22,38 @@ bool Gimmick::CheckHitGimmick(b2WorldId worldId, GIMMICK_TYPE gimmickCheck)
 	{
 		const b2ContactBeginTouchEvent touchEvent = event.beginEvents[i];
 
-		const Gimmick* objectA = static_cast<Gimmick*>(b2Shape_GetUserData(touchEvent.shapeIdA));
-		const Gimmick* objectB = static_cast<Gimmick*>(b2Shape_GetUserData(touchEvent.shapeIdB));
+		Gimmick* objectA = static_cast<Gimmick*>(b2Shape_GetUserData(touchEvent.shapeIdA));
+		Gimmick* objectB = static_cast<Gimmick*>(b2Shape_GetUserData(touchEvent.shapeIdB));
 		if (objectA == nullptr || objectB == nullptr)
 		{
 			continue;
 		}
 
-		if (objectA->GetGimmickType() == gimmickCheck || objectB->GetGimmickType() == gimmickCheck)
+		//©•ª‚Å‚Í‚È‚¢ƒMƒ~ƒbƒN‚ğ•Ô‚·
+		if (B2_ID_EQUALS(objectA->GetRigidBody()->GetBodyID(), myBodyId))
 		{
-			return true;
+			return objectB;
 		}
+		if (B2_ID_EQUALS(objectB->GetRigidBody()->GetBodyID(), myBodyId))
+		{
+			return objectA;
+		}
+
 	}
 
-	return false;
+	return nullptr;
+}
+
+void Gimmick::SetEnable(bool enable)
+{
+	m_enable = enable;
+	const b2BodyId bodyId = GameObject::GetRigidBody()->GetBodyID();
+	if (enable)
+	{
+		b2Body_Enable(bodyId);
+	}
+	else
+	{
+		b2Body_Disable(bodyId);
+	}
 }

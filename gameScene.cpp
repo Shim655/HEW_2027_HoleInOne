@@ -11,30 +11,41 @@
 #include "camera.h"
 #include "worldMap.h"
 #include "stage.h"
+#include "stagePlayer.h"
 void InitializeGameScene(void)
 {
 	InitializeCamera();
 
 	//選択したステージのIDを取得
-	
 	const STAGE_ID stageId = GetSelectStageId();
 
 	//選択したステージIDに応じたステージを初期化
 	InitializeStage(stageId);
+
+	InitializeStagePlayer();
 }
 
 void FinalizeGameScene(void)
 {
 	FinalizeStage();
+	FinalizeStagePlayer();
 }
 
 void UpdateGameScene(void)
 {
-	//UpdateCamera();
+	UpdateCamera();
+	if (GetStageState() == STAGE_STATE::SETTING)
+	{
+		UpdateStagePlayer();
+	}
 	UpdateStage();
 }
 
 void DrawGameScene(void)
 {
 	DrawStage();
+	if (GetStageState() == STAGE_STATE::SETTING)
+	{
+		DrawStagePlayer();
+	}
 }

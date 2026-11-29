@@ -11,10 +11,7 @@
 #include "Block.h"
 #include "main.h"
 #include "sprite.h"
-#include "texture.h"
 using namespace DirectX;
-
-static constexpr XMFLOAT2 BLOCK_SIZE = { 100.0f,200.0f };
 
 
 Block::Block()
