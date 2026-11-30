@@ -12,6 +12,7 @@
 
 #include <DirectXMath.h>
 #include "GameObject.h"
+#include "Sound.h"
 
 class Animation;
 
@@ -39,4 +40,6 @@ private:
 	DirectX::XMFLOAT2 m_velocity{ 0.0f,0.0f };
 	Animation* m_animations[(int)STATE::SIZE_STATE]{nullptr};
 	bool m_flip{ false };
+	Sound m_walkSE;
+	int m_frameCount{ 0 };
 };

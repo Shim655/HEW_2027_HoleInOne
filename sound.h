@@ -1,14 +1,35 @@
+/*
+* +-------------------------------------+
+* File   : [Sound.h]
+* Author : íæùÑå´
+* Date   : 2026/11/30
+*
+*
+* âπÇçƒê∂Ç∑ÇÈÇΩÇﬂÇÃÉNÉâÉX
+* +-------------------------------------+
+*/
 #pragma once
 
 #include <windows.h>
-#include "xaudio2.h"
+
+class Sound
+{
+public:
+	Sound() = default;
+	~Sound() = default;
+
+	void SetSound(const char* fileName);
+	void PlaySE(float volume = 1.0f) const;
+	void PlayBGM(float volume = 1.0f) const;
+	void StopBGM(void) const;
+
+private:
+	static constexpr int INVALID_SOUND_ID = -1;
+
+	int m_soundId{ INVALID_SOUND_ID };
+};
 
 
 bool InitSound(HWND hWnd);
 void UninitSound(void);
-
-int LoadSound(const char* pFilename);
-void PlaySound(int index, int loopCount);
-void StopSound(int index);
 void StopSoundAll(void);
-void SetVolume(int index, float vol);

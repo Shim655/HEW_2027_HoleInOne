@@ -13,18 +13,23 @@
 #include "keyboard.h"
 #include "GameObject.h"
 #include "fade.h"
+#include "Sound.h"
+
 
 static GameObject g_background({ (float)SCREEN_WIDTH * 0.5f,(float)SCREEN_HEIGHT * 0.5f }, { (float)SCREEN_WIDTH,(float)SCREEN_HEIGHT }, 0.0f);
+static Sound g_bgm;
+
 
 void InitializeTitleScene(void)
 {
-	
 	g_background.SetTextureId(L"Asset\\lie_title.png");
+	g_bgm.SetSound("Asset\\Audio\\BGM_Exploration.wav");
+	g_bgm.PlayBGM(0.5f);
 }
 
 void FinalizeTitleScene(void)
 {
-	
+	g_bgm.StopBGM();
 }
 
 void UpdateTitleScene(void)

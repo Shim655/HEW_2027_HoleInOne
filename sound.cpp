@@ -6,14 +6,14 @@
 --------------------------------------------------------------------------------
 
 ==============================================================================*/
-
+#include <cassert>
 #include "sound.h"
-
+#include "xaudio2.h"
 
 /*------------------------------------------------------------------------------
    定数定義
 ------------------------------------------------------------------------------*/
-#define MAX_SOUND_NUM 100
+#define MAX_SOUND_NUM (100)
 
 
 /*------------------------------------------------------------------------------
@@ -21,6 +21,10 @@
 ------------------------------------------------------------------------------*/
 HRESULT CheckChunk(HANDLE hFile, DWORD format, DWORD *pChunkSize, DWORD *pChunkDataPosition);
 HRESULT ReadChunkData(HANDLE hFile, void *pBuffer, DWORD dwBuffersize, DWORD dwBufferoffset);
+int LoadSound(const char* pFilename);
+void PlaySound(int index, int loopCount);
+void StopSound(int index);
+void SetVolume(int index, float vol);
 
 /*------------------------------------------------------------------------------
    グローバル変数の定義
@@ -394,3 +398,30 @@ HRESULT ReadChunkData(HANDLE hFile, void *pBuffer, DWORD dwBuffersize, DWORD dwB
 	return S_OK;
 }
 
+void Sound::SetSound(const char* fileName)
+{
+	m_soundId = LoadSound(fileName);
+}
+
+void Sound::PlaySE(float volume) const
+{
+	assert(m_soundId != INVALID_SOUND_ID);
+
+	PlaySound(m_soundId, 0);
+	SetVolume(m_soundId, volume);
+}
+
+void Sound::PlayBGM(float volume) const
+{
+	assert(m_soundId != INVALID_SOUND_ID);
+
+	PlaySound(m_soundId, -1);
+	SetVolume(m_soundId, volume);
+}
+
+void Sound::StopBGM(void) const
+{
+	assert(m_soundId != INVALID_SOUND_ID);
+
+	StopSound(m_soundId);
+}

@@ -20,20 +20,22 @@
 #include "color.h"
 #include "WorldMapPlayer.h"
 #include "gamePadControl.h"
-
+#include "Sound.h"
 using namespace DirectX;
 
 //ステージシンボルをまとめて管理
-WorldMapStage* g_pWorldMapStage[(int)STAGE_ID::STAGE_MAX] = { nullptr };
+static WorldMapStage* g_pWorldMapStage[(int)STAGE_ID::STAGE_MAX] = { nullptr };
 
 //最後に選択したステージのID
-STAGE_ID g_selectStageId = STAGE_ID::TUTORIAL;
+static STAGE_ID g_selectStageId = STAGE_ID::TUTORIAL;
 
 //プレイヤー
 static WorldMapPlayer g_player({ 100.0f,300.0f }, { 150.0f,150.0f }, 0.0f);
 
 //背景
 static GameObject g_background({ (float)SCREEN_WIDTH * 0.5f,(float)SCREEN_HEIGHT * 0.5f }, { (float)SCREEN_WIDTH,(float)SCREEN_HEIGHT }, 0.0f);
+
+//BGM
 
 void InitializeWorldMap()
 {

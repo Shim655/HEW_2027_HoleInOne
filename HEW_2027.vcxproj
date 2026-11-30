@@ -149,7 +149,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="mouse.cpp" />
     <ClCompile Include="renderer.cpp" />
-    <ClCompile Include="sound.cpp" />
+    <ClCompile Include="Sound.cpp" />
     <ClCompile Include="Split.cpp" />
     <ClCompile Include="sprite.cpp" />
     <ClCompile Include="stage.cpp" />
@@ -212,7 +212,7 @@
     <ClInclude Include="mouse.h" />
     <ClInclude Include="renderer.h" />
     <ClInclude Include="RigidBody.h" />
-    <ClInclude Include="sound.h" />
+    <ClInclude Include="Sound.h" />
     <ClInclude Include="Split.h" />
     <ClInclude Include="sprite.h" />
     <ClInclude Include="stage.h" />

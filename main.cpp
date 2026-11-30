@@ -38,7 +38,7 @@
 #include "renderer.h"
 #include "sprite.h"
 #include "texture.h"
-#include "sound.h"
+#include "Sound.h"
 #include "keyboard.h"
 #include "mouse.h"
 #include "text.h"
