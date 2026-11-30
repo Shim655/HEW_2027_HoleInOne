@@ -44,6 +44,7 @@
 #include "text.h"
 #include "titleScene.h"
 #include "gameScene.h"
+#include "fade.h"
 #include "stageSelectScene.h"
 #include "gamePadControl.h"
 
@@ -233,17 +234,19 @@ void Initialize(HINSTANCE hInstance, HWND hWnd)
 	InitRenderer(hInstance, hWnd, FALSE);
 	InitSprite();
 	InitializeTexture();
+	InitializeFade();
 	InitSound(hWnd);
 
 	Keyboard_Initialize();
 	Mouse_Initialize();
 
 	g_scene = SCENE::NONE;
+	SetScene(SCENE::TITLE);
 	InitializeText();
 
 	InitializeGamePad();
 
-	SetScene(SCENE::STAGE_SELECT);
+	//SetScene(SCENE::STAGE_SELECT);
 }
 
 void Finalize()
@@ -255,6 +258,7 @@ void Finalize()
 	//DirectXÇÃèIóπèàóù
 	UninitSound();
 	FinalizeTexture();
+	FinalizeFade();
 	UninitSprite();
 	UninitRenderer();
 }
@@ -282,6 +286,8 @@ void Update()
 	default:
 		break;
 	}
+
+	UpdateFade();
 
 	UpdateGamePad();
 
@@ -312,6 +318,8 @@ void Draw()
 	default:
 		break;
 	}
+
+	DrawFade();
 }
 
 void SetScene(SCENE nextScene)

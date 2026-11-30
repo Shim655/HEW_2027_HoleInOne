@@ -138,6 +138,7 @@
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="color.cpp" />
+    <ClCompile Include="fade.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="gamePadControl.cpp" />
     <ClCompile Include="gameScene.cpp" />
@@ -199,6 +200,7 @@
     <ClInclude Include="DirectXTK\VertexTypes.h" />
     <ClInclude Include="DirectXTK\WICTextureLoader.h" />
     <ClInclude Include="DirectXTK\XboxDDSTextureLoader.h" />
+    <ClInclude Include="fade.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="gamePadControl.h" />
     <ClInclude Include="gameScene.h" />
