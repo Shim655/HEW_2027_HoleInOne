@@ -2,7 +2,7 @@
 * +-------------------------------------+
 * File   : タイトルシーン[titleScene.cpp]
 * Author : 沈揆賢 山田行人
-* Date   : 2026/11/15　11/27
+* Date   : 2026/11/15　11/27 11/30
 *
 *
 *
@@ -12,13 +12,14 @@
 #include "sprite.h"
 #include "keyboard.h"
 #include "GameObject.h"
+#include "fade.h"
 
 static GameObject g_background({ (float)SCREEN_WIDTH * 0.5f,(float)SCREEN_HEIGHT * 0.5f }, { (float)SCREEN_WIDTH,(float)SCREEN_HEIGHT }, 0.0f);
 
 void InitializeTitleScene(void)
 {
 	
-	g_background.SetTextureId(L"Asset\\WorldMapBackground.png");
+	g_background.SetTextureId(L"Asset\\lie_title.png");
 }
 
 void FinalizeTitleScene(void)
@@ -31,7 +32,10 @@ void UpdateTitleScene(void)
 	if (Keyboard_IsKeyTrigger(KK_ENTER))
 	{
 		//スーっと暗くなるやつ入れる　フェードアウトフェードイン
-		SetScene(SCENE::GAME);
+		if (GetFade() == FADE_NONE)
+		{
+			StartFade(SCENE::STAGE_SELECT);
+		}
 	}
 }
 
