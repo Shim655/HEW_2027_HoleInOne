@@ -63,10 +63,23 @@ void Split::Update(b2WorldId worldId)
 	{
 		const XMFLOAT2 position = gimmickHit->GetRigidBody()->GetPosition();
 
-		gimmickHit->SetEnable(false);
 
-		SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { 70.0f,-250.0f })->SetOriginal(false);
-		SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { -70.0f,-250.0f })->SetOriginal(false);
+
+		Gimmick* originalBall = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { 70.0f,-250.0f });
+
+		if (originalBall != nullptr)
+		{
+			originalBall->SetOriginal(true);
+
+			gimmickHit->SetEnable(false);
+
+		}
+
+		Gimmick* newBall = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { -70.0f,-250.0f });
+		if (newBall != nullptr)
+		{
+			newBall->SetOriginal(false);
+		}
 	}
 }
 

@@ -143,6 +143,7 @@
     <ClCompile Include="gameScene.cpp" />
     <ClCompile Include="Gimmick.cpp" />
     <ClCompile Include="Goal.cpp" />
+    <ClCompile Include="itemSlider.cpp" />
     <ClCompile Include="JumpingPlatform.cpp" />
     <ClCompile Include="keyboard.cpp" />
     <ClCompile Include="main.cpp" />
@@ -204,6 +205,7 @@
     <ClInclude Include="gameScene.h" />
     <ClInclude Include="Gimmick.h" />
     <ClInclude Include="Goal.h" />
+    <ClInclude Include="itemSlider.h" />
     <ClInclude Include="JumpingPlatform.h" />
     <ClInclude Include="keyboard.h" />
     <ClInclude Include="main.h" />

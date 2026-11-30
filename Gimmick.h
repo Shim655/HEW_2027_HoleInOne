@@ -14,6 +14,7 @@
 
 enum class GIMMICK_TYPE
 {
+	NONE,
 	BALL,
 	GOAL,
 	BLOCK,
