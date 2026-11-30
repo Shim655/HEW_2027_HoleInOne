@@ -19,6 +19,10 @@
 #include "Split.h"
 #include "stage.h"
 #include "gamePadControl.h"
+#include "itemSlider.h"
+#include "stagePlayer.h"
+#include "text.h"
+
 using namespace DirectX;
 
 static constexpr float ROTATION_SPEED = 0.03f;
@@ -30,8 +34,9 @@ static GameObject g_playerIcon;
 
 //-------------------------------------
 //ここからプロトタイプ宣言
-static void PlayerGetGimmick(GIMMICK_TYPE type);
 static XMFLOAT2 GetMousePositionByCamera(void);
+static void ControllerPlayer(void);
+static void KeyboradPlayer(void);
 //ここまで
 //-------------------------------------
 
@@ -51,135 +56,268 @@ void FinalizeStagePlayer(void)
 	}
 }
 
-void UpdateStagePlayer(void)
+void ControllerPlayer()
 {
-	if (GetGamePadConnected())
 	{
+		XMFLOAT2 playerPosition = g_playerIcon.GetPosition();
 
+		const XMFLOAT2 stickPos = GetLeftStickPos();
+
+		if (stickPos.x > 0.0f)
+		{
+			playerPosition.x += PLAYER_SPEED;
+		}
+		else if (stickPos.x < 0.0f)
+		{
+			playerPosition.x -= PLAYER_SPEED;
+		}
+
+
+		if (stickPos.y > 0.0f)
+		{
+			playerPosition.y -= PLAYER_SPEED;
+		}
+		else if (stickPos.y < 0.0f)
+		{
+			playerPosition.y += PLAYER_SPEED;
+		}
+
+		g_playerIcon.SetPosition(playerPosition);
 	}
-	else
-	{
-		g_playerIcon.SetPosition(GetMousePositionByCamera());
-	}
-	//ギミックを持っている
+
 	if (g_pPlayer)
 	{
 		XMFLOAT2 playerPosition = g_pPlayer->GetPosition();
 
-		//コントローラーが接続されている場合はコントローラーのみ操作可能
-		//接続されていない場合はマウスの位置となる
-		if (GetGamePadConnected())
+
+		const XMFLOAT2 stickPos = GetLeftStickPos();
+
+		if (stickPos.x > 0.0f)
 		{
-			//コントローラーが接続されている場合
-
-
-			const GamePad::State state = GetGamePadState();
-
-			const XMFLOAT2 stickPos = GetLeftStickPos();
-
-			if (stickPos.x > 0.0f)
-			{
-				playerPosition.x += PLAYER_SPEED;
-			}
-			else if (stickPos.x < 0.0f)
-			{
-				playerPosition.x -= PLAYER_SPEED;
-			}
-
-
-			if (stickPos.y > 0.0f)
-			{
-				playerPosition.y -= PLAYER_SPEED;
-			}
-			else if (stickPos.y < 0.0f)
-			{
-				playerPosition.y += PLAYER_SPEED;
-			}
-
-			g_pPlayer->SetPosition(playerPosition);
-
-
-			//回転
-			if (state.IsLeftShoulderPressed())
-			{
-				g_pPlayer->SetRotation(g_pPlayer->GetRotation() - ROTATION_SPEED);
-			}
-			else if (state.IsRightShoulderPressed())
-			{
-				g_pPlayer->SetRotation(g_pPlayer->GetRotation() + ROTATION_SPEED);
-			}
-
-			if (GetStateGamePad(BUTTONSTATE::A_TRIGGER))
-			{
-				SetGimmick(g_pPlayer->GetGimmickType(), g_pPlayer->GetPosition(), g_pPlayer->GetRotation());
-			}
+			playerPosition.x += PLAYER_SPEED;
 		}
-		else //コントローラーが接続できていない場合
+		else if (stickPos.x < 0.0f)
 		{
-			g_pPlayer->SetPosition(GetMousePositionByCamera());
+			playerPosition.x -= PLAYER_SPEED;
+		}
 
-			if (Keyboard_IsKeyDown(KK_Q))
-			{
-				g_pPlayer->SetRotation(g_pPlayer->GetRotation() - ROTATION_SPEED);
-			}
-			if (Keyboard_IsKeyDown(KK_E))
-			{
-				g_pPlayer->SetRotation(g_pPlayer->GetRotation() + ROTATION_SPEED);
-			}
 
-			//配置
-			if (GetMouseState(MOUSE::BUTTON_LEFT_UP))
+		if (stickPos.y > 0.0f)
+		{
+			playerPosition.y -= PLAYER_SPEED;
+		}
+		else if (stickPos.y < 0.0f)
+		{
+			playerPosition.y += PLAYER_SPEED;
+		}
+
+		g_pPlayer->SetPosition(playerPosition);
+
+
+		//回転
+		if (GetStateGamePad(BUTTONSTATE::L1_PRESS))
+		{
+			g_pPlayer->SetRotation(g_pPlayer->GetRotation() - ROTATION_SPEED);
+		}
+		else if (GetStateGamePad(BUTTONSTATE::R1_PRESS))
+		{
+			g_pPlayer->SetRotation(g_pPlayer->GetRotation() + ROTATION_SPEED);
+		}
+
+
+		//キャンセル
+		if (GetStateGamePad(BUTTONSTATE::B_TRIGGER))
+		{
+			delete g_pPlayer;
+			g_pPlayer = nullptr;
+		}
+
+		//キャンセルと同じタイミングでやったらまずいのでもう一度チェック
+		if (g_pPlayer)
+		{
+			if (GetStateGamePad(BUTTONSTATE::R2_TRIGGER))
 			{
 				SetGimmick(g_pPlayer->GetGimmickType(), g_pPlayer->GetPosition(), g_pPlayer->GetRotation());
 				delete g_pPlayer;
 				g_pPlayer = nullptr;
 			}
-
-			//削除
-			if (Keyboard_IsKeyTrigger(KK_DELETE))
-			{
-				delete g_pPlayer;
-				g_pPlayer = nullptr;
-			}
 		}
+
+
+		DrawSpriteText(L" ZR 設置 B 削除",{120.0f,300.0f},1.9f);
+
+
 	}
-	//ギミックを持っていない
 	else
 	{
-		if (GetGamePadConnected())
+		//ステージ上のギミックを選択
+		const OverlapContext overlap = CheckOverlap(g_playerIcon.GetPosition(), {5.0f,5.0f}, 0.0f);
+		if (overlap.hit && GetStateGamePad(BUTTONSTATE::A_RELESE))
 		{
+			const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
 
-		}
-		else
-		{
-			//ステージ上のギミックを選択
-			const OverlapContext overlap = CheckOverlap(GetMousePositionByCamera(), { 5.0f,5.0f }, 0.0f);
-			if (overlap.hit && GetMouseState(MOUSE::BUTTON_LEFT_UP))
+			if (type == GIMMICK_TYPE::BLOCK ||
+				type == GIMMICK_TYPE::JUMP ||
+				type == GIMMICK_TYPE::SPLIT)
 			{
-				const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
-
-				if (type == GIMMICK_TYPE::BLOCK ||
-					type == GIMMICK_TYPE::JUMP ||
-					type == GIMMICK_TYPE::SPLIT)
-				{
-					DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
-					PlayerGetGimmick(type);
-				}
+				DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
+				PlayerGetGimmick(type);
 			}
 		}
 	}
 
-	if (Keyboard_IsKeyTrigger(KK_D1))
+
+
+	//以下、カメラ処理
+	//プレイヤー(アイコン)がカメラの外に出ると、カメラ内の位置に補正する
+
+	const XMFLOAT3 cameraOffset = GetCameraOffset();
+
+
+	XMFLOAT2 playerPosition = g_playerIcon.GetPosition();
+
+	XMFLOAT2 playerSize = g_playerIcon.GetSize();
+
+	// カメラが見える範囲
+	float centerX = SCREEN_WIDTH * 0.5f;
+	float centerY = SCREEN_HEIGHT * 0.5f;
+
+
+	float cameraLeft = centerX - centerX / cameraOffset.z - cameraOffset.x;
+
+	float cameraRight = centerX + centerX / cameraOffset.z - cameraOffset.x;
+
+	float cameraUp = centerY - centerY / cameraOffset.z - cameraOffset.y;
+
+	float cameraDown = centerY + centerY / cameraOffset.z - cameraOffset.y;
+
+	float halfWidth = playerSize.x * cameraOffset.z * 0.5f;
+	float halfHeight = playerSize.y * cameraOffset.z * 0.5f;
+
+
+	if (playerPosition.x - halfWidth < cameraLeft)
 	{
-		PlayerGetGimmick(GIMMICK_TYPE::BLOCK);
+		playerPosition.x = cameraLeft + halfWidth;
 	}
-	if (Keyboard_IsKeyTrigger(KK_D2))
+
+	float screenPlayerX =
+		centerX +
+		((playerPosition.x - cameraOffset.x) - centerX)
+		* cameraOffset.z;
+
+
+	if (playerPosition.x + halfWidth > cameraRight)
 	{
-		PlayerGetGimmick(GIMMICK_TYPE::JUMP);
+		playerPosition.x = cameraRight - halfWidth;
+
+		printf("After=%f\n", playerPosition.x);
 	}
-	if (Keyboard_IsKeyTrigger(KK_D3))
+
+	if (playerPosition.y - halfHeight < cameraUp)
 	{
-		PlayerGetGimmick(GIMMICK_TYPE::SPLIT);
+		playerPosition.y = cameraUp + halfHeight;
+	}
+
+	if (playerPosition.y + halfHeight > cameraDown)
+	{
+		playerPosition.y = cameraDown - halfHeight;
+	}
+	g_playerIcon.SetPosition(playerPosition);
+
+	/*if (g_pPlayer)
+	{
+
+		playerPosition = g_pPlayer->GetPosition();
+		playerSize = g_pPlayer->GetSize();
+
+
+		if (cameraLeft > playerPosition.x - playerSize.x * 0.5f)
+		{
+			playerPosition.x = cameraLeft + playerSize.x * 0.5f;
+		}
+
+
+		if (cameraRight < playerPosition.x + playerSize.x * 0.5f)
+		{
+			playerPosition.x = cameraRight - playerSize.x * 0.5f;
+		}
+
+		if (cameraUp > playerPosition.y - playerSize.y * 0.5f)
+		{
+			playerPosition.y = cameraUp + playerSize.y * 0.5f;
+		}
+
+		if (cameraDown < playerPosition.y + playerSize.y * 0.5f)
+		{
+			playerPosition.y = cameraDown - playerSize.y * 0.5f;
+		}
+
+		g_pPlayer->SetPosition(playerPosition);
+	}*/
+}
+
+
+
+void KeyboradPlayer()
+{
+	g_playerIcon.SetPosition(GetMousePositionByCamera());
+
+	if (g_pPlayer)
+	{
+		g_pPlayer->SetPosition(GetMousePositionByCamera());
+
+		if (Keyboard_IsKeyDown(KK_Q))
+		{
+			g_pPlayer->SetRotation(g_pPlayer->GetRotation() - ROTATION_SPEED);
+		}
+		if (Keyboard_IsKeyDown(KK_E))
+		{
+			g_pPlayer->SetRotation(g_pPlayer->GetRotation() + ROTATION_SPEED);
+		}
+
+		//配置
+		if (GetMouseState(MOUSE::BUTTON_LEFT_UP))
+		{
+			SetGimmick(g_pPlayer->GetGimmickType(), g_pPlayer->GetPosition(), g_pPlayer->GetRotation());
+			delete g_pPlayer;
+			g_pPlayer = nullptr;
+		}
+
+		//削除
+		if (Keyboard_IsKeyTrigger(KK_DELETE))
+		{
+			delete g_pPlayer;
+			g_pPlayer = nullptr;
+		}
+	}
+	else
+	{
+		//ステージ上のギミックを選択
+		const OverlapContext overlap = CheckOverlap(GetMousePositionByCamera(), { 5.0f,5.0f }, 0.0f);
+		if (overlap.hit && GetMouseState(MOUSE::BUTTON_LEFT_UP))
+		{
+			const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
+
+			if (type == GIMMICK_TYPE::BLOCK ||
+				type == GIMMICK_TYPE::JUMP ||
+				type == GIMMICK_TYPE::SPLIT)
+			{
+				DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
+				PlayerGetGimmick(type);
+			}
+		}
+	}
+
+}
+void UpdateStagePlayer(void)
+{
+	if (GetGamePadConnected())
+	{
+		ControllerPlayer();
+	}
+	else
+	{
+		KeyboradPlayer();
 	}
 }
 
@@ -193,7 +331,7 @@ void DrawStagePlayer(void)
 	{
 		if (GetGamePadConnected())
 		{
-			DrawSprite(g_playerIcon.GetPosition(), g_playerIcon.GetSize(), g_playerIcon.GetRotation(), g_playerIcon.GetTextureID(), g_playerIcon.GetColor());
+			DrawSpriteScroll(g_playerIcon.GetPosition(), g_playerIcon.GetSize(), g_playerIcon.GetRotation(), g_playerIcon.GetTextureID(), g_playerIcon.GetColor());
 		}
 	}
 }

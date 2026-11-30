@@ -13,6 +13,7 @@
 #include "keyboard.h"
 #include "mouse.h"
 #include "gamePadControl.h"
+#include "itemSlider.h"
 
 using namespace DirectX;
 
@@ -42,66 +43,91 @@ void InitializeCamera(void)
 
 void UpdateCamera(void)
 {
+	if (GetItemSliderState() == ITEMSLIDER_STATE::SELECT) return;
 
-	const GamePad::State state = GetGamePadState();
-
-	if (state.connected)
+	if (GetGamePadConnected())
 	{
-		XMFLOAT2 stickPos = GetLeftStickPos();
-
-		if (stickPos.x > 0.0f)
+	
+		if (GetStateGamePad(BUTTONSTATE::DPAD_UP_PRESS))
 		{
-			g_cameraOffset.x -= SPEED_CAMERA;
+			g_cameraOffset.y += SPEED_CAMERA;
 		}
-		else if (stickPos.x < 0.0f)
+	
+		if (GetStateGamePad(BUTTONSTATE::DPAD_DOWN_PRESS))
+		{
+			g_cameraOffset.y -= SPEED_CAMERA;
+		}
+
+		if (GetStateGamePad(BUTTONSTATE::DPAD_LEFT_PRESS))
 		{
 			g_cameraOffset.x += SPEED_CAMERA;
 		}
 
+		if (GetStateGamePad(BUTTONSTATE::DPAD_RIGHT_PRESS))
+		{
+			g_cameraOffset.x -= SPEED_CAMERA;
+		}
 
-		if (stickPos.y > 0.0f)
+
+
+		if (GetRightStickPos().y >= 0.5f)
+		{
+			g_cameraOffset.z += ZOOM_SPEED_CAMERA;
+			if (g_cameraOffset.z > ZOOM_MAX)
+			{
+				g_cameraOffset.z = ZOOM_MAX;
+			}
+		}
+
+		if (GetRightStickPos().y <= -0.5f)
+		{
+			g_cameraOffset.z -= ZOOM_SPEED_CAMERA;
+			if (g_cameraOffset.z < ZOOM_MIN)
+			{
+				g_cameraOffset.z = ZOOM_MIN;
+			}
+		}
+
+	}
+	else
+	{
+		if (Keyboard_IsKeyDown(KK_W))
 		{
 			g_cameraOffset.y += SPEED_CAMERA;
 		}
-		else if (stickPos.y < 0.0f)
+		if (Keyboard_IsKeyDown(KK_S))
 		{
 			g_cameraOffset.y -= SPEED_CAMERA;
 		}
-	}
-
-	if (Keyboard_IsKeyDown(KK_W))
-	{
-		g_cameraOffset.y += SPEED_CAMERA;
-	}
-	if (Keyboard_IsKeyDown(KK_S))
-	{
-		g_cameraOffset.y -= SPEED_CAMERA;
-	}
-	if (Keyboard_IsKeyDown(KK_A))
-	{
-		g_cameraOffset.x += SPEED_CAMERA;
-	}
-	if (Keyboard_IsKeyDown(KK_D))
-	{
-		g_cameraOffset.x -= SPEED_CAMERA;
-	}
-	if (GetMouseState(MOUSE::WHEEL_UP))
-	{
-		g_cameraOffset.z += ZOOM_SPEED_CAMERA;
-		if (g_cameraOffset.z > ZOOM_MAX)
+		if (Keyboard_IsKeyDown(KK_A))
 		{
-			g_cameraOffset.z = ZOOM_MAX;
+			g_cameraOffset.x += SPEED_CAMERA;
 		}
-	}
-	if (GetMouseState(MOUSE::WHEEL_DOWN))
-	{
-		g_cameraOffset.z -= ZOOM_SPEED_CAMERA;
-		if (g_cameraOffset.z < ZOOM_MIN)
+		if (Keyboard_IsKeyDown(KK_D))
 		{
-			g_cameraOffset.z = ZOOM_MIN;
+			g_cameraOffset.x -= SPEED_CAMERA;
 		}
-	}
 
+
+		if (GetMouseState(MOUSE::WHEEL_UP))
+		{
+			g_cameraOffset.z += ZOOM_SPEED_CAMERA;
+			if (g_cameraOffset.z > ZOOM_MAX)
+			{
+				g_cameraOffset.z = ZOOM_MAX;
+			}
+		}
+		if (GetMouseState(MOUSE::WHEEL_DOWN) || GetStateGamePad(BUTTONSTATE::R1_PRESS))
+		{
+			g_cameraOffset.z -= ZOOM_SPEED_CAMERA;
+			if (g_cameraOffset.z < ZOOM_MIN)
+			{
+				g_cameraOffset.z = ZOOM_MIN;
+			}
+		}
+
+
+	}
 
 
 }

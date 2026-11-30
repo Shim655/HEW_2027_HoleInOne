@@ -12,6 +12,7 @@
 #include "worldMap.h"
 #include "stage.h"
 #include "stagePlayer.h"
+#include "itemSlider.h"
 void InitializeGameScene(void)
 {
 	InitializeCamera();
@@ -23,12 +24,15 @@ void InitializeGameScene(void)
 	InitializeStage(stageId);
 
 	InitializeStagePlayer();
+
+	InitializeItemSlider();
 }
 
 void FinalizeGameScene(void)
 {
 	FinalizeStage();
 	FinalizeStagePlayer();
+	FinalizeItemSlider();
 }
 
 void UpdateGameScene(void)
@@ -37,6 +41,8 @@ void UpdateGameScene(void)
 	if (GetStageState() == STAGE_STATE::SETTING)
 	{
 		UpdateStagePlayer();
+
+		UpdateItemSlider();
 	}
 	UpdateStage();
 }
@@ -46,6 +52,11 @@ void DrawGameScene(void)
 	DrawStage();
 	if (GetStageState() == STAGE_STATE::SETTING)
 	{
-		DrawStagePlayer();
+		if (GetItemSliderState() == ITEMSLIDER_STATE::NONE)
+		{
+			DrawStagePlayer();
+		}
+
+		DrawItemSlider();
 	}
 }

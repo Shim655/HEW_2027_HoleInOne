@@ -10,7 +10,10 @@
 */
 #pragma once
 
+#include "Gimmick.h"
+
 void InitializeStagePlayer(void);
 void FinalizeStagePlayer(void);
 void UpdateStagePlayer(void);
 void DrawStagePlayer(void);
+void PlayerGetGimmick(GIMMICK_TYPE type);

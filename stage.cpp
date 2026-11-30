@@ -72,6 +72,7 @@ static b2Vec2 g_gravity{ 0.0f,0.0f };
 //ここからプロトタイプ宣言
 static void Setting(void);
 static void Run(void);
+static void RunToSettingState(void);
 static void LoadStageData(STAGE_ID id);
 static bool OverlapCallback(b2ShapeId shapeID, void* context);
 
@@ -134,22 +135,16 @@ void UpdateStage(void)
 
 #if _DEBUG
 
-	const GamePad::State state = GetGamePadState();
+	if (GetStateGamePad(BUTTONSTATE::MENU_TRIGGER))
+	{
+		SetScene(SCENE::STAGE_SELECT);
 
-	if (state.IsConnected())
-	{
-		if (state.IsAPressed())
-		{
-			SetScene(SCENE::STAGE_SELECT);
-		}
 	}
-	else
+	if (Keyboard_IsKeyTrigger(KK_ESCAPE))
 	{
-		if (Keyboard_IsKeyTrigger(KK_ESCAPE))
-		{
-			SetScene(SCENE::STAGE_SELECT);
-		}
+		SetScene(SCENE::STAGE_SELECT);
 	}
+	
 #endif
 }
 
@@ -300,27 +295,36 @@ void Setting(void)
 	}
 }
 
+void RunToSettingState()
+{
+	//ギミックの状態をリセット
+	for (Gimmick* gimmick : g_pGimmicks)
+	{
+		if (gimmick == nullptr)
+		{
+			continue;
+		}
+		gimmick->Reset();
+	}
+
+	g_stageState = STAGE_STATE::SETTING;
+}
 void Run(void)
 {
 	if (GetGamePadState().IsConnected())
 	{
-
+		if (GetStateGamePad(BUTTONSTATE::Y_TRIGGER))
+		{
+			RunToSettingState();
+			return;
+		}
 	}
 	else
 	{
+		//一時メモ コントローラーの処理と重複するのでリセット処理はstatic関数化しました
 		if (Keyboard_IsKeyTrigger(KK_ENTER))
 		{
-			//ギミックの状態をリセット
-			for (Gimmick* gimmick : g_pGimmicks)
-			{
-				if (gimmick == nullptr)
-				{
-					continue;
-				}
-				gimmick->Reset();
-			}
-
-			g_stageState = STAGE_STATE::SETTING;
+			RunToSettingState();
 			return;
 		}
 	}
