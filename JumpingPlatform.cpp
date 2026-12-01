@@ -37,7 +37,7 @@ JumpingPlatform::JumpingPlatform(b2WorldId worldId, DirectX::XMFLOAT2 position, 
 	shape.userData = this;//衝突判定用のデータ
 
 	//四角形に設定
-	b2Polygon boxPolygon = b2MakeBox(SIZE.x * 0.5f, SIZE.y * 0.5f);
+	b2Polygon boxPolygon = b2MakeBox(SIZE.x * 0.5f, 80 * 0.5f);
 	GameObject::SetSize(SIZE);
 
 	const RigidBody* rigidBody = GameObject::GetRigidBody();
@@ -46,7 +46,7 @@ JumpingPlatform::JumpingPlatform(b2WorldId worldId, DirectX::XMFLOAT2 position, 
 
 void JumpingPlatform::Initialize()
 {
-	GameObject::SetTextureId(L"Asset\\block.png");
+	GameObject::SetTextureId(L"Asset\\JumpingPlatform_001.png");
 }
 
 void JumpingPlatform::Finalize()

@@ -18,12 +18,13 @@ using namespace DirectX;
 Split::Split()
 	:Gimmick(GIMMICK_TYPE::SPLIT)
 {
-	GameObject::SetSize({ RADIUS * 2.0f,RADIUS * 2.0f });
+	GameObject::SetSize(IMAGE_SIZE);
 }
 
 Split::Split(b2WorldId worldId, DirectX::XMFLOAT2 position, float rotation)
 	:Gimmick(GIMMICK_TYPE::SPLIT)
 {
+	GameObject::SetSize(IMAGE_SIZE);
 	GameObject::SetPosition(position);
 	GameObject::SetRotation(rotation);
 	GameObject::SetRigidBody(worldId, b2_kinematicBody);
@@ -41,7 +42,6 @@ Split::Split(b2WorldId worldId, DirectX::XMFLOAT2 position, float rotation)
 	b2Circle circle;
 	circle.center = { 0.0f,0.0f };//’†S
 	circle.radius = RADIUS;//”¼Œa
-	GameObject::SetSize({ circle.radius * 2.0f,circle.radius * 2.0f });
 
 	const RigidBody* rigidBody = GameObject::GetRigidBody();
 	b2CreateCircleShape(rigidBody->GetBodyID(), &shape, &circle);
@@ -49,7 +49,7 @@ Split::Split(b2WorldId worldId, DirectX::XMFLOAT2 position, float rotation)
 
 void Split::Initialize()
 {
-	GameObject::SetTextureId(L"Asset\\UI_Arrow.png");
+	GameObject::SetTextureId(L"Asset\\Split_001.png");
 }
 
 void Split::Finalize()
@@ -63,22 +63,13 @@ void Split::Update(b2WorldId worldId)
 	{
 		const XMFLOAT2 position = gimmickHit->GetRigidBody()->GetPosition();
 
-
-
-		Gimmick* originalBall = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { 70.0f,-250.0f });
-
-		if (originalBall != nullptr)
+		Gimmick* ball_1 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { 70.0f,-250.0f });
+		Gimmick* ball_2 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { -70.0f,-250.0f });
+		if (ball_1 && ball_2)
 		{
-			originalBall->SetOriginal(true);
-
+			ball_1->SetOriginal(false);
+			ball_2->SetOriginal(false);
 			gimmickHit->SetEnable(false);
-
-		}
-
-		Gimmick* newBall = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { -70.0f,-250.0f });
-		if (newBall != nullptr)
-		{
-			newBall->SetOriginal(false);
 		}
 	}
 }

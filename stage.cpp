@@ -150,14 +150,28 @@ void UpdateStage(void)
 
 void DrawStage(void)
 {
+	//ƒS[ƒ‹‚ÍŒã‚Å‘‚­
 	for (const Gimmick* gimmick : g_pGimmicks)
 	{
-		if (gimmick == nullptr || gimmick->GetEnable() == false)
+		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy() || gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL)
 		{
 			continue;
 		}
 
 		gimmick->Draw();
+	}
+
+	for (const Gimmick* gimmick : g_pGimmicks)
+	{
+		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy())
+		{
+			continue;
+		}
+
+		if (gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL)
+		{
+			gimmick->Draw();
+		}
 	}
 
 
@@ -364,7 +378,7 @@ void LoadStageData(STAGE_ID id)
 		stageData.open(L"StageData\\stage_000.txt");
 		break;
 	case STAGE_ID::STAGE_1:
-		stageData.open(L"StageData\\stage_001.txt");
+		stageData.open(L"StageData\\stage_000.txt");
 		break;
 	case STAGE_ID::STAGE_2:
 		stageData.open(L"StageData\\stage_000.txt");

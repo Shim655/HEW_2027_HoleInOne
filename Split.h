@@ -25,4 +25,5 @@ public:
 
 private:
 	static constexpr float RADIUS = 25.0f;
+	static constexpr DirectX::XMFLOAT2 IMAGE_SIZE = { 100.0f,100.0f };
 };

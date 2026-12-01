@@ -45,7 +45,7 @@ Ball::Ball(b2WorldId worldId, DirectX::XMFLOAT2 position, float rotation)
 
 void Ball::Initialize()
 {
-	GameObject::SetTextureId(L"Asset\\Ball.png");
+	GameObject::SetTextureId(L"Asset\\Ball_001.png");
 }
 
 void Ball::Finalize()
