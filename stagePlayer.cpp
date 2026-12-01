@@ -200,17 +200,12 @@ void ControllerPlayer()
 		playerPosition.x = cameraLeft + halfWidth;
 	}
 
-	float screenPlayerX =
-		centerX +
-		((playerPosition.x - cameraOffset.x) - centerX)
-		* cameraOffset.z;
-
+	
 
 	if (playerPosition.x + halfWidth > cameraRight)
 	{
 		playerPosition.x = cameraRight - halfWidth;
 
-		printf("After=%f\n", playerPosition.x);
 	}
 
 	if (playerPosition.y - halfHeight < cameraUp)
@@ -224,36 +219,41 @@ void ControllerPlayer()
 	}
 	g_playerIcon.SetPosition(playerPosition);
 
-	/*if (g_pPlayer)
+	if (g_pPlayer)
 	{
 
 		playerPosition = g_pPlayer->GetPosition();
 		playerSize = g_pPlayer->GetSize();
 
+		halfWidth = playerSize.x * cameraOffset.z * 0.5f;
+		halfHeight = playerSize.y * cameraOffset.z * 0.5f;
 
-		if (cameraLeft > playerPosition.x - playerSize.x * 0.5f)
+
+		if (playerPosition.x - halfWidth < cameraLeft)
 		{
-			playerPosition.x = cameraLeft + playerSize.x * 0.5f;
+			playerPosition.x = cameraLeft + halfWidth;
 		}
 
 
-		if (cameraRight < playerPosition.x + playerSize.x * 0.5f)
+
+		if (playerPosition.x + halfWidth > cameraRight)
 		{
-			playerPosition.x = cameraRight - playerSize.x * 0.5f;
+			playerPosition.x = cameraRight - halfWidth;
+
 		}
 
-		if (cameraUp > playerPosition.y - playerSize.y * 0.5f)
+		if (playerPosition.y - halfHeight < cameraUp)
 		{
-			playerPosition.y = cameraUp + playerSize.y * 0.5f;
+			playerPosition.y = cameraUp + halfHeight;
 		}
 
-		if (cameraDown < playerPosition.y + playerSize.y * 0.5f)
+		if (playerPosition.y + halfHeight > cameraDown)
 		{
-			playerPosition.y = cameraDown - playerSize.y * 0.5f;
+			playerPosition.y = cameraDown - halfHeight;
 		}
 
 		g_pPlayer->SetPosition(playerPosition);
-	}*/
+	}
 }
 
 
