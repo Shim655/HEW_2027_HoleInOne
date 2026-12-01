@@ -33,7 +33,7 @@ void WorldMapPlayer::Initialize(void)
 	m_animations[(int)STATE::WALK]->Initialize(L"asset\\WorldMapPlayer_Walk.png", 10, 1);
 	m_animations[(int)STATE::WALK]->SetAnimeSpeed(5);
 
-	m_walkSE.SetSound("Asset\\Audio\\SE_Mochibouncing.wav");
+	m_walkSE.SetSound("Asset\\Audio\\SE\\Mochibouncing.wav");
 
 	m_state = STATE::IDLE;
 	m_velocity = { 0.0f,0.0f };

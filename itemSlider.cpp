@@ -16,6 +16,7 @@
 #include "Block.h"
 #include "JumpingPlatform.h"
 #include "Split.h"
+#include "Boost.h"
 #include "stagePlayer.h"
 
 #include "sprite.h"
@@ -60,7 +61,7 @@ void InitializeItemSlider(void)
 {
 	g_pItemSlider[0] = new Block;
 
-	g_pItemSlider[1] = new Split;
+	g_pItemSlider[1] = new Boost;
 
 	g_pItemSlider[2] = new Split;
 

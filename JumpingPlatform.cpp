@@ -47,6 +47,7 @@ JumpingPlatform::JumpingPlatform(b2WorldId worldId, DirectX::XMFLOAT2 position, 
 void JumpingPlatform::Initialize()
 {
 	GameObject::SetTextureId(L"Asset\\JumpingPlatform_001.png");
+	m_se.SetSound("Asset\\Audio\\SE\\Hitmushroom.wav");
 }
 
 void JumpingPlatform::Finalize()
@@ -62,6 +63,8 @@ void JumpingPlatform::Update(b2WorldId worldId)
 		const b2Vec2 ballVelocity = b2Body_GetLinearVelocity(ball);
 
 		b2Body_SetLinearVelocity(ball, { ballVelocity.x,-500.0f });
+
+		m_se.PlaySE();
 	}
 }
 

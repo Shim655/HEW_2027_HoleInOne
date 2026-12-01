@@ -17,6 +17,7 @@
 #include "Block.h"
 #include "JumpingPlatform.h"
 #include "Split.h"
+#include "Boost.h"
 #include "stage.h"
 #include "gamePadControl.h"
 #include "itemSlider.h"
@@ -144,21 +145,22 @@ void ControllerPlayer()
 		}
 
 
-		DrawSpriteText(L" ZR 設置 B 削除",{120.0f,300.0f},1.9f);
+		DrawSpriteText(L" ZR 設置 B 削除", { 120.0f,300.0f }, 1.9f);
 
 
 	}
 	else
 	{
 		//ステージ上のギミックを選択
-		const OverlapContext overlap = CheckOverlap(g_playerIcon.GetPosition(), {5.0f,5.0f}, 0.0f);
+		const OverlapContext overlap = CheckOverlap(g_playerIcon.GetPosition(), { 50.0f,50.0f }, 0.0f);
 		if (overlap.hit && GetStateGamePad(BUTTONSTATE::A_RELESE))
 		{
 			const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
 
 			if (type == GIMMICK_TYPE::BLOCK ||
 				type == GIMMICK_TYPE::JUMP ||
-				type == GIMMICK_TYPE::SPLIT)
+				type == GIMMICK_TYPE::SPLIT ||
+				type == GIMMICK_TYPE::BOOST)
 			{
 				DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
 				PlayerGetGimmick(type);
@@ -200,7 +202,7 @@ void ControllerPlayer()
 		playerPosition.x = cameraLeft + halfWidth;
 	}
 
-	
+
 
 	if (playerPosition.x + halfWidth > cameraRight)
 	{
@@ -293,14 +295,15 @@ void KeyboradPlayer()
 	else
 	{
 		//ステージ上のギミックを選択
-		const OverlapContext overlap = CheckOverlap(GetMousePositionByCamera(), { 5.0f,5.0f }, 0.0f);
+		const OverlapContext overlap = CheckOverlap(GetMousePositionByCamera(), { 50.0f,50.0f }, 0.0f);
 		if (overlap.hit && GetMouseState(MOUSE::BUTTON_LEFT_UP))
 		{
 			const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
 
 			if (type == GIMMICK_TYPE::BLOCK ||
 				type == GIMMICK_TYPE::JUMP ||
-				type == GIMMICK_TYPE::SPLIT)
+				type == GIMMICK_TYPE::SPLIT ||
+				type == GIMMICK_TYPE::BOOST)
 			{
 				DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
 				PlayerGetGimmick(type);
@@ -356,6 +359,10 @@ void PlayerGetGimmick(GIMMICK_TYPE type)
 
 	case GIMMICK_TYPE::SPLIT:
 		g_pPlayer = new Split;
+		break;
+
+	case GIMMICK_TYPE::BOOST:
+		g_pPlayer = new Boost;
 		break;
 
 	default:

@@ -22,6 +22,7 @@ enum class GIMMICK_TYPE
 	SPLIT,
 	BALL_MIRROR,
 	WARP,
+	BOOST,
 	NUM_GIMMICKS
 };
 

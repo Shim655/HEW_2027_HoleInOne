@@ -49,6 +49,7 @@ SOFTWARE.
 #include "Goal.h"
 #include "JumpingPlatform.h"
 #include "Split.h"
+#include "Boost.h"
 #include "stage.h"
 #include "StageData.h"
 #include "text.h"
@@ -250,6 +251,10 @@ Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotatio
 
 		case GIMMICK_TYPE::SPLIT:
 			g_pGimmicks[i] = new Split(g_worldId, position, rotation);
+			break;
+
+		case GIMMICK_TYPE::BOOST:
+			g_pGimmicks[i] = new Boost(g_worldId, position, rotation);
 			break;
 
 		default:

@@ -136,6 +136,7 @@
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Ball.cpp" />
     <ClCompile Include="Block.cpp" />
+    <ClCompile Include="Boost.cpp" />
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="color.cpp" />
     <ClCompile Include="fade.cpp" />
@@ -169,6 +170,7 @@
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Ball.h" />
     <ClInclude Include="Block.h" />
+    <ClInclude Include="Boost.h" />
     <ClInclude Include="Box2D\base.h" />
     <ClInclude Include="Box2D\box2d.h" />
     <ClInclude Include="Box2D\collision.h" />

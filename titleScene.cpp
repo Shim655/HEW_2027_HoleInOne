@@ -23,7 +23,7 @@ static Sound g_bgm;
 void InitializeTitleScene(void)
 {
 	g_background.SetTextureId(L"Asset\\lie_title.png");
-	g_bgm.SetSound("Asset\\Audio\\BGM_Exploration.wav");
+	g_bgm.SetSound("Asset\\Audio\\BGM\\Exploration.wav");
 	g_bgm.PlayBGM(0.5f);
 }
 

@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Gimmick.h"
+#include "Sound.h"
 
 class JumpingPlatform : public Gimmick
 {
@@ -25,4 +26,6 @@ public:
 
 private:
 	static constexpr DirectX::XMFLOAT2 SIZE = { 100.0f,100.0f };
+
+	Sound m_se;
 };

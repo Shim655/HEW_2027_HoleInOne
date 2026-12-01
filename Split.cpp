@@ -50,6 +50,7 @@ Split::Split(b2WorldId worldId, DirectX::XMFLOAT2 position, float rotation)
 void Split::Initialize()
 {
 	GameObject::SetTextureId(L"Asset\\Split_001.png");
+	m_se.SetSound("Asset\\Audio\\SE\\hitcomb.wav");
 }
 
 void Split::Finalize()
@@ -70,6 +71,8 @@ void Split::Update(b2WorldId worldId)
 			ball_1->SetOriginal(false);
 			ball_2->SetOriginal(false);
 			gimmickHit->SetEnable(false);
+
+			m_se.PlaySE();
 		}
 	}
 }
