@@ -386,7 +386,7 @@ void LoadStageData(STAGE_ID id)
 		stageData.open(L"StageData\\stage_000.txt");
 		break;
 	case STAGE_ID::STAGE_2:
-		stageData.open(L"StageData\\stage_000.txt");
+		stageData.open(L"StageData\\stage_002.txt");
 		break;
 	case STAGE_ID::STAGE_3:
 		stageData.open(L"StageData\\stage_000.txt");

@@ -61,8 +61,12 @@ void Boost::Update(b2WorldId worldId)
 		m_isTouchBall = true;
 
 		const b2BodyId ball = gimmickHit->GetRigidBody()->GetBodyID();
-		const b2Vec2 velocity = b2Body_GetLinearVelocity(ball);
-		b2Body_SetLinearVelocity(ball, { velocity.x * 30.0f,velocity.y });
+		b2Vec2 velocity = b2Body_GetLinearVelocity(ball);
+		if (velocity.x == 0.0f)
+		{
+			velocity.x = 10.0f;
+		}
+		b2Body_SetLinearVelocity(ball, { velocity.x * 100.0f,velocity.y });
 	}
 	else
 	{
