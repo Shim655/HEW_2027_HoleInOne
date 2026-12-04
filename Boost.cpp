@@ -11,6 +11,7 @@
 #include "Boost.h"
 #include "main.h"
 #include "sprite.h"
+#include "math.h"
 using namespace DirectX;
 
 Boost::Boost()
@@ -61,12 +62,19 @@ void Boost::Update(b2WorldId worldId)
 		m_isTouchBall = true;
 
 		const b2BodyId ball = gimmickHit->GetRigidBody()->GetBodyID();
-		b2Vec2 velocity = b2Body_GetLinearVelocity(ball);
+		
+		const float blockRotation = GameObject::GetRotation();
+		
+		//ゲームオブジェクトクラスの回転をもとに計算 y は今のところ、無いも同然のものとしています
+		b2Vec2 velocity = { 1000.0f * cos(blockRotation), 1000.0f * sin(blockRotation)};
+
+
 		if (velocity.x == 0.0f)
 		{
 			velocity.x = 10.0f;
 		}
-		b2Body_SetLinearVelocity(ball, { velocity.x * 100.0f,velocity.y });
+
+		b2Body_SetLinearVelocity(ball, { velocity.x,velocity.y });
 	}
 	else
 	{
