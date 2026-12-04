@@ -303,7 +303,10 @@ void Setting(void)
 {
 	if (GetGamePadState().IsConnected())
 	{
-
+		if (GetStateGamePad(BUTTONSTATE::Y_TRIGGER))
+		{
+			g_stageState = STAGE_STATE::RUN;
+		}
 	}
 	else
 	{

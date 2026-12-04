@@ -15,6 +15,7 @@
 #include "fade.h"
 #include "Sound.h"
 
+#include "gamePadControl.h"
 
 static GameObject g_background({ (float)SCREEN_WIDTH * 0.5f,(float)SCREEN_HEIGHT * 0.5f }, { (float)SCREEN_WIDTH,(float)SCREEN_HEIGHT }, 0.0f);
 static Sound g_bgm;
@@ -34,12 +35,26 @@ void FinalizeTitleScene(void)
 
 void UpdateTitleScene(void)
 {
-	if (Keyboard_IsKeyTrigger(KK_ENTER))
+	//フェードが使われていない時のみ処理する
+	if (GetFade() == FADE_NONE)
 	{
-		//スーっと暗くなるやつ入れる　フェードアウトフェードイン
-		if (GetFade() == FADE_NONE)
+		if (GetGamePadConnected())
 		{
-			StartFade(SCENE::STAGE_SELECT);
+			//ゲームパッドが接続されている場合
+			if (GetStateGamePad(BUTTONSTATE::Y_TRIGGER))
+			{
+				//スーっと暗くなるやつ入れる　フェードアウトフェードイン
+				StartFade(SCENE::STAGE_SELECT);
+			}
+		}
+		else
+		{
+			//キーボードの場合
+			if ((Keyboard_IsKeyTrigger(KK_ENTER)))
+			{
+				//スーっと暗くなるやつ入れる　フェードアウトフェードイン
+				StartFade(SCENE::STAGE_SELECT);
+			}
 		}
 	}
 }
