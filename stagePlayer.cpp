@@ -136,7 +136,7 @@ void ControllerPlayer()
 		//キャンセルと同じタイミングでやったらまずいのでもう一度チェック
 		if (g_pPlayer)
 		{
-			if (GetStateGamePad(BUTTONSTATE::R2_TRIGGER))
+			if (GetStateGamePad(BUTTONSTATE::A_TRIGGER))
 			{
 				SetGimmick(g_pPlayer->GetGimmickType(), g_pPlayer->GetPosition(), g_pPlayer->GetRotation());
 				delete g_pPlayer;
@@ -145,7 +145,7 @@ void ControllerPlayer()
 		}
 
 
-		DrawSpriteText(L" ZR 設置 B 削除", { 120.0f,300.0f }, 1.9f);
+		//DrawSpriteText(L" ZR 設置 B 削除", { 120.0f,300.0f }, 1.9f);
 
 
 	}
