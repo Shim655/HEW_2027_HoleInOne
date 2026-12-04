@@ -151,19 +151,22 @@ void ControllerPlayer()
 	}
 	else
 	{
-		//ステージ上のギミックを選択
-		const OverlapContext overlap = CheckOverlap(g_playerIcon.GetPosition(), { 50.0f,50.0f }, 0.0f);
-		if (overlap.hit && GetStateGamePad(BUTTONSTATE::A_RELESE))
+		if (GetStateGamePad(BUTTONSTATE::A_TRIGGER))
 		{
-			const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
-
-			if (type == GIMMICK_TYPE::BLOCK ||
-				type == GIMMICK_TYPE::JUMP ||
-				type == GIMMICK_TYPE::SPLIT ||
-				type == GIMMICK_TYPE::BOOST)
+			//ステージ上のギミックを選択
+			const OverlapContext overlap = CheckOverlap(g_playerIcon.GetPosition(), { 50.0f,50.0f }, 0.0f);
+			if (overlap.hit)
 			{
-				DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
-				PlayerGetGimmick(type);
+				const GIMMICK_TYPE type = overlap.gimmickOverlap->GetGimmickType();
+
+				if (type == GIMMICK_TYPE::BLOCK ||
+					type == GIMMICK_TYPE::JUMP ||
+					type == GIMMICK_TYPE::SPLIT ||
+					type == GIMMICK_TYPE::BOOST)
+				{
+					DeleteGimmick(overlap.gimmickOverlap->GetRigidBody()->GetBodyID());
+					PlayerGetGimmick(type);
+				}
 			}
 		}
 	}
