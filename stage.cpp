@@ -50,6 +50,8 @@ SOFTWARE.
 #include "JumpingPlatform.h"
 #include "Split.h"
 #include "Boost.h"
+#include "BlockBreakable.h"
+#include "BallBounce.h"
 #include "stage.h"
 #include "StageData.h"
 #include "text.h"
@@ -83,6 +85,11 @@ static bool OverlapCallback(b2ShapeId shapeID, void* context);
 void InitializeStage(STAGE_ID id)
 {
 	LoadStageData(id);
+
+	SetGimmick(GIMMICK_TYPE::BLOCK_BREAKABLE, { 300.0f,500.0f }, 0.0f);
+
+	SetGimmick(GIMMICK_TYPE::BALL_BOUNCE, { 600.0f,400.0f }, 0.0f);
+
 	g_stageState = STAGE_STATE::SETTING;
 }
 
@@ -256,7 +263,12 @@ Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotatio
 		case GIMMICK_TYPE::BOOST:
 			g_pGimmicks[i] = new Boost(g_worldId, position, rotation);
 			break;
-
+		case GIMMICK_TYPE::BLOCK_BREAKABLE:
+			g_pGimmicks[i] = new BlockBreakable(g_worldId,position,rotation,1);
+			break;
+		case GIMMICK_TYPE::BALL_BOUNCE:
+			g_pGimmicks[i] = new BallBounce(g_worldId, position, rotation);
+			break;
 		default:
 			break;
 		}

@@ -135,7 +135,9 @@
   <ItemGroup>
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="Ball.cpp" />
+    <ClCompile Include="BallBounce.cpp" />
     <ClCompile Include="Block.cpp" />
+    <ClCompile Include="BlockBreakable.cpp" />
     <ClCompile Include="Boost.cpp" />
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="color.cpp" />
@@ -169,7 +171,9 @@
   <ItemGroup>
     <ClInclude Include="Animation.h" />
     <ClInclude Include="Ball.h" />
+    <ClInclude Include="BallBounce.h" />
     <ClInclude Include="Block.h" />
+    <ClInclude Include="BlockBreakable.h" />
     <ClInclude Include="Boost.h" />
     <ClInclude Include="Box2D\base.h" />
     <ClInclude Include="Box2D\box2d.h" />
