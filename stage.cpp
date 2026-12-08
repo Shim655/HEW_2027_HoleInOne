@@ -363,17 +363,6 @@ void Run(void)
 		}
 	}
 
-
-	for (Gimmick* gimmick : g_pGimmicks)
-	{
-		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy())
-		{
-			continue;
-		}
-
-		gimmick->Update(g_worldId);
-	}
-
 	//-------------------------------------
 	//ここから物理のシミュレーション
 	//更新フレーム
@@ -387,6 +376,16 @@ void Run(void)
 
 	//ここまで
 	//-------------------------------------
+
+	for (Gimmick* gimmick : g_pGimmicks)
+	{
+		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy())
+		{
+			continue;
+		}
+
+		gimmick->Update(g_worldId);
+	}
 }
 
 void LoadStageData(STAGE_ID id)
