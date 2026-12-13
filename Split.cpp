@@ -9,9 +9,6 @@
 * +-------------------------------------+
 */
 #include "Split.h"
-#include "main.h"
-#include "sprite.h"
-#include "color.h"
 #include "stage.h"
 using namespace DirectX;
 
@@ -63,9 +60,10 @@ void Split::Update(b2WorldId worldId)
 	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
 	{
 		const XMFLOAT2 position = gimmickHit->GetRigidBody()->GetPosition();
+		const bool isOku = GetIsOku();
 
-		Gimmick* ball_1 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { 70.0f,-250.0f });
-		Gimmick* ball_2 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, { -70.0f,-250.0f });
+		Gimmick* ball_1 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, isOku, { 70.0f,-250.0f });
+		Gimmick* ball_2 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, isOku, { -70.0f,-250.0f });
 		if (ball_1 && ball_2)
 		{
 			ball_1->SetOriginal(false);
@@ -75,15 +73,4 @@ void Split::Update(b2WorldId worldId)
 			m_se.PlaySE();
 		}
 	}
-}
-
-void Split::Draw() const
-{
-	const RigidBody* rigidBody = GameObject::GetRigidBody();
-
-	DrawSpriteScroll(
-		rigidBody->GetPosition(),
-		GameObject::GetSize(),
-		rigidBody->GetRotation(),
-		GameObject::GetTextureID());
 }

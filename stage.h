@@ -63,7 +63,7 @@ void DeleteAllStageGimmicks(void);
 STAGE_STATE GetStageState(void);
 
 //セットしたギミックのポインターを返す
-Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotation, DirectX::XMFLOAT2 linearVelocity = { 0.0f,0.0f });
+Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotation, bool isOku, DirectX::XMFLOAT2 linearVelocity = { 0.0f,0.0f });
 
 //Box2DのWorldの外でWorld内の物体との当たり判定を取る。当たったギミックのぽいんたーを取得できる。
-OverlapContext CheckOverlap(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, float rotation);
+OverlapContext CheckOverlap(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, float rotation, bool isOku);

@@ -22,6 +22,7 @@ static constexpr unsigned int NUM_VERTEX = 4;
 static ID3D11Buffer* g_pVertexBuffer = nullptr;//頂点バッファ
 
 void SetCameraScroll(XMFLOAT2& position, XMFLOAT2& size);
+void SetCameraScrollOku(XMFLOAT2& position, XMFLOAT2& size);
 void SetMatrix2D(XMFLOAT2& position, XMFLOAT2& size, float rotation);
 void InitSprite(void)
 {
@@ -101,7 +102,7 @@ void DrawSprite(XMFLOAT2 position, XMFLOAT2 size, float rotation, int textureID,
 	GetDeviceContext()->Draw(NUM_VERTEX, 0);
 }
 
-void DrawSpriteScroll(XMFLOAT2 position, XMFLOAT2 size, float rotation, int textureID, XMFLOAT4 color)
+void DrawSpriteScroll(XMFLOAT2 position, XMFLOAT2 size, float rotation, int textureID, XMFLOAT4 color,bool isOku)
 {
 	//テクスチャ設定
 	SetTexture(textureID);
@@ -135,7 +136,14 @@ void DrawSpriteScroll(XMFLOAT2 position, XMFLOAT2 size, float rotation, int text
 	GetDeviceContext()->Unmap(g_pVertexBuffer, 0);
 
 	//カメラ
-	SetCameraScroll(position, size);
+	if (isOku)
+	{
+		SetCameraScrollOku(position, size);
+	}
+	else
+	{
+		SetCameraScroll(position, size);
+	}
 
 	//2Dマトリクス設定
 	SetMatrix2D(position, size, rotation);
@@ -412,6 +420,22 @@ void SetCameraScroll(XMFLOAT2& position, XMFLOAT2& size)
 {
 	//カメラ
 	const XMFLOAT3 camera = GetCameraOffset();
+	const float centerX = SCREEN_WIDTH * 0.5f;
+	const float centerY = SCREEN_HEIGHT * 0.5f;
+	position.x += camera.x;
+	position.y += camera.y;
+	position.x = centerX + (position.x - centerX) * camera.z;
+	position.y = centerY + (position.y - centerY) * camera.z;
+	size.x *= camera.z;
+	size.y *= camera.z;
+}
+
+void SetCameraScrollOku(XMFLOAT2& position, XMFLOAT2& size)
+{
+	XMFLOAT3 camera = GetCameraOffset();
+	camera.x *= OFFSET_OKU;
+	camera.y *= OFFSET_OKU;
+	camera.z *= OFFSET_OKU;
 	const float centerX = SCREEN_WIDTH * 0.5f;
 	const float centerY = SCREEN_HEIGHT * 0.5f;
 	position.x += camera.x;

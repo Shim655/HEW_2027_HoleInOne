@@ -9,8 +9,6 @@
 * +-------------------------------------+
 */
 #include "Block.h"
-#include "main.h"
-#include "sprite.h"
 using namespace DirectX;
 
 
@@ -55,15 +53,4 @@ void Block::Finalize()
 
 void Block::Update(b2WorldId worldId)
 {
-}
-
-void Block::Draw() const
-{
-	const RigidBody* rigidBody = GameObject::GetRigidBody();
-
-	DrawSpriteScroll(
-		rigidBody->GetPosition(),
-		GameObject::GetSize(),
-		rigidBody->GetRotation(),
-		GameObject::GetTextureID());
 }

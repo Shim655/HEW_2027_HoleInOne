@@ -163,6 +163,7 @@
     <ClCompile Include="text.cpp" />
     <ClCompile Include="texture.cpp" />
     <ClCompile Include="titleScene.cpp" />
+    <ClCompile Include="Warp.cpp" />
     <ClCompile Include="WICTextureLoader11.cpp" />
     <ClCompile Include="worldMap.cpp" />
     <ClCompile Include="WorldMapPlayer.cpp" />
@@ -231,6 +232,7 @@
     <ClInclude Include="text.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="titleScene.h" />
+    <ClInclude Include="Warp.h" />
     <ClInclude Include="WICTextureLoader11.h" />
     <ClInclude Include="worldMap.h" />
     <ClInclude Include="WorldMapPlayer.h" />

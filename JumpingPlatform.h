@@ -22,7 +22,6 @@ public:
 	void Initialize() override;
 	void Finalize() override;
 	void Update(b2WorldId worldId) override;
-	void Draw() const override;
 
 private:
 	static constexpr DirectX::XMFLOAT2 SIZE = { 100.0f,100.0f };

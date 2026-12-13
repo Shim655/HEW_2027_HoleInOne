@@ -105,7 +105,9 @@ void BlockBreakable::Draw() const
 		rigidBody->GetPosition(),
 		GameObject::GetSize(),
 		rigidBody->GetRotation(),
-		GameObject::GetTextureID());
+		GameObject::GetTextureID(),
+		GetColor(),
+		GetIsOku());
 	DrawSpriteText(L"count " + std::to_wstring(GameObject::GetRigidBody()->GetPosition().y - m_originPosition.y), m_originPosition);
 }
 

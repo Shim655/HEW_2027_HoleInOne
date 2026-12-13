@@ -9,9 +9,6 @@
 * +-------------------------------------+
 */
 #include "JumpingPlatform.h"
-#include "main.h"
-#include "sprite.h"
-#include "color.h"
 using namespace DirectX;
 
 
@@ -66,15 +63,4 @@ void JumpingPlatform::Update(b2WorldId worldId)
 
 		m_se.PlaySE();
 	}
-}
-
-void JumpingPlatform::Draw() const
-{
-	const RigidBody* rigidBody = GameObject::GetRigidBody();
-
-	DrawSpriteScroll(
-		rigidBody->GetPosition(),
-		GameObject::GetSize(),
-		rigidBody->GetRotation(),
-		GameObject::GetTextureID());
 }

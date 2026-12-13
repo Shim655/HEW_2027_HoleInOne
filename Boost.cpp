@@ -9,8 +9,6 @@
 * +-------------------------------------+
 */
 #include "Boost.h"
-#include "main.h"
-#include "sprite.h"
 #include "math.h"
 using namespace DirectX;
 
@@ -80,16 +78,4 @@ void Boost::Update(b2WorldId worldId)
 	{
 		m_isTouchBall = false;
 	}
-}
-
-void Boost::Draw() const
-{
-	const RigidBody* rigidBody = GameObject::GetRigidBody();
-
-	DrawSpriteScroll(
-		rigidBody->GetPosition(),
-		GameObject::GetSize(),
-		rigidBody->GetRotation(),
-		GameObject::GetTextureID(),
-		GameObject::GetColor());
 }

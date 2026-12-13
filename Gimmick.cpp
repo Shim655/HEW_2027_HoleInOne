@@ -9,6 +9,20 @@
 * +-------------------------------------+
 */
 #include "Gimmick.h"
+#include "sprite.h"
+
+void Gimmick::Draw() const
+{
+	const RigidBody* rigidBody = GameObject::GetRigidBody();
+
+	DrawSpriteScroll(
+		rigidBody->GetPosition(),
+		GameObject::GetSize(),
+		rigidBody->GetRotation(),
+		GameObject::GetTextureID(),
+		GameObject::GetColor(),
+		m_isOku);
+}
 
 Gimmick* Gimmick::HitCheck(b2WorldId worldId)
 {

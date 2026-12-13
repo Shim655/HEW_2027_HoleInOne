@@ -41,7 +41,7 @@ public:
 	virtual void Initialize() = 0;
 	virtual void Finalize() = 0;
 	virtual void Update(b2WorldId worldId) = 0;
-	virtual void Draw() const = 0;
+	virtual void Draw() const;
 	virtual void Reset(void) {};
 
 	//衝突したギミックのポインターを返す。衝突してない場合はnullptrを返す。
@@ -56,6 +56,10 @@ public:
 		m_isOriginal = isOriginal;
 	}
 	void SetEnable(bool enable);
+	void SetOku(bool isOku)
+	{
+		m_isOku = isOku;
+	}
 
 	GIMMICK_TYPE GetGimmickType(void) const
 	{
@@ -73,10 +77,15 @@ public:
 	{
 		return m_enable;
 	}
+	bool GetIsOku(void) const
+	{
+		return m_isOku;
+	}
 
 private:
 	GIMMICK_TYPE m_gimmickType;
 	bool m_isDestroy{ false };
 	bool m_isOriginal{ true };
 	bool m_enable{ true };
+	bool m_isOku{ false };
 };

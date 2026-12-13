@@ -9,9 +9,6 @@
 * +-------------------------------------+
 */
 #include "Ball.h"
-#include "main.h"
-#include "sprite.h"
-#include "color.h"
 using namespace DirectX;
 
 
@@ -55,18 +52,6 @@ void Ball::Finalize()
 void Ball::Update(b2WorldId worldId)
 {
 	
-}
-
-void Ball::Draw() const
-{
-	const RigidBody* rigidBody = GameObject::GetRigidBody();
-
-	DrawSpriteScroll(
-		rigidBody->GetPosition(),
-		GameObject::GetSize(),
-		rigidBody->GetRotation(),
-		GameObject::GetTextureID(),
-		GameObject::GetColor());
 }
 
 void Ball::Reset(void)

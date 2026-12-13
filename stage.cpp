@@ -52,6 +52,7 @@ SOFTWARE.
 #include "Boost.h"
 #include "BlockBreakable.h"
 #include "BallBounce.h"
+#include "Warp.h"
 #include "stage.h"
 #include "StageData.h"
 #include "text.h"
@@ -68,6 +69,7 @@ static STAGE_STATE g_stageState{ STAGE_STATE::SETTING };
 //Box2Dの物理エンジン用の変数
 //Box2DはIDでオブジェクトを管理している
 static b2WorldId g_worldId;
+static b2WorldId g_worldOku;
 static b2Vec2 g_gravity{ 0.0f,0.0f };
 
 
@@ -86,9 +88,9 @@ void InitializeStage(STAGE_ID id)
 {
 	LoadStageData(id);
 
-	SetGimmick(GIMMICK_TYPE::BLOCK_BREAKABLE, { 300.0f,500.0f }, 0.0f);
+	//SetGimmick(GIMMICK_TYPE::BLOCK_BREAKABLE, { 300.0f,500.0f }, 0.0f);
 
-	SetGimmick(GIMMICK_TYPE::BALL_BOUNCE, { 600.0f,400.0f }, 0.0f);
+	//SetGimmick(GIMMICK_TYPE::BALL_BOUNCE, { 600.0f,400.0f }, 0.0f);
 
 	g_stageState = STAGE_STATE::SETTING;
 }
@@ -106,6 +108,7 @@ void FinalizeStage(void)
 
 	//Box2dのWorldを破壊
 	b2DestroyWorld(g_worldId);
+	b2DestroyWorld(g_worldOku);
 }
 
 void UpdateStage(void)
@@ -152,13 +155,13 @@ void UpdateStage(void)
 	{
 		SetScene(SCENE::STAGE_SELECT);
 	}
-	
+
 #endif
 }
 
 void DrawStage(void)
 {
-	//ゴールは後で書く
+	//奥
 	for (const Gimmick* gimmick : g_pGimmicks)
 	{
 		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy() || gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL)
@@ -166,9 +169,11 @@ void DrawStage(void)
 			continue;
 		}
 
-		gimmick->Draw();
+		if (gimmick->GetIsOku())
+		{
+			gimmick->Draw();
+		}
 	}
-
 	for (const Gimmick* gimmick : g_pGimmicks)
 	{
 		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy())
@@ -176,13 +181,37 @@ void DrawStage(void)
 			continue;
 		}
 
-		if (gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL)
+		if (gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL && gimmick->GetIsOku())
 		{
 			gimmick->Draw();
 		}
 	}
 
+	//手前
+	for (const Gimmick* gimmick : g_pGimmicks)
+	{
+		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy() || gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL)
+		{
+			continue;
+		}
 
+		if (gimmick->GetIsOku() == false)
+		{
+			gimmick->Draw();
+		}
+	}
+	for (const Gimmick* gimmick : g_pGimmicks)
+	{
+		if (gimmick == nullptr || gimmick->GetEnable() == false || gimmick->GetIsDestroy())
+		{
+			continue;
+		}
+
+		if (gimmick->GetGimmickType() == GIMMICK_TYPE::GOAL && gimmick->GetIsOku() == false)
+		{
+			gimmick->Draw();
+		}
+	}
 
 #if _DEBUG
 	//DrawSpriteText(L"重力",{40.0f,600.0f},1.2f);
@@ -229,8 +258,19 @@ STAGE_STATE GetStageState(void)
 	return g_stageState;
 }
 
-Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotation, DirectX::XMFLOAT2 linearVelocity)
+Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotation, bool isOku, DirectX::XMFLOAT2 linearVelocity)
 {
+	b2WorldId worldId;
+	if (isOku)
+	{
+		worldId = g_worldOku;
+
+	}
+	else
+	{
+		worldId = g_worldId;
+	}
+
 	for (int i = 0;i < MAX_GIMMICK;i++)
 	{
 		if (g_pGimmicks[i])
@@ -241,33 +281,31 @@ Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotatio
 		switch (type)
 		{
 		case GIMMICK_TYPE::BALL:
-			g_pGimmicks[i] = new Ball(g_worldId, position, rotation);
+			g_pGimmicks[i] = new Ball(worldId, position, rotation);
 			break;
-
 		case GIMMICK_TYPE::GOAL:
-			g_pGimmicks[i] = new Goal(g_worldId, position, rotation);
+			g_pGimmicks[i] = new Goal(worldId, position, rotation);
 			break;
-
 		case GIMMICK_TYPE::BLOCK:
-			g_pGimmicks[i] = new Block(g_worldId, position, rotation);
+			g_pGimmicks[i] = new Block(worldId, position, rotation);
 			break;
-
 		case GIMMICK_TYPE::JUMP:
-			g_pGimmicks[i] = new JumpingPlatform(g_worldId, position, rotation);
+			g_pGimmicks[i] = new JumpingPlatform(worldId, position, rotation);
 			break;
-
 		case GIMMICK_TYPE::SPLIT:
-			g_pGimmicks[i] = new Split(g_worldId, position, rotation);
+			g_pGimmicks[i] = new Split(worldId, position, rotation);
 			break;
-
+		case GIMMICK_TYPE::WARP:
+			g_pGimmicks[i] = new Warp(worldId, position, rotation);
+			break;
 		case GIMMICK_TYPE::BOOST:
-			g_pGimmicks[i] = new Boost(g_worldId, position, rotation);
+			g_pGimmicks[i] = new Boost(worldId, position, rotation);
 			break;
 		case GIMMICK_TYPE::BLOCK_BREAKABLE:
-			g_pGimmicks[i] = new BlockBreakable(g_worldId,position,rotation,1);
+			g_pGimmicks[i] = new BlockBreakable(worldId, position, rotation, 1);
 			break;
 		case GIMMICK_TYPE::BALL_BOUNCE:
-			g_pGimmicks[i] = new BallBounce(g_worldId, position, rotation);
+			g_pGimmicks[i] = new BallBounce(worldId, position, rotation);
 			break;
 		default:
 			break;
@@ -276,6 +314,7 @@ Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotatio
 		if (g_pGimmicks[i])
 		{
 			g_pGimmicks[i]->Initialize();
+			g_pGimmicks[i]->SetOku(isOku);
 			b2Body_SetLinearVelocity(g_pGimmicks[i]->GetRigidBody()->GetBodyID(), { linearVelocity.x,linearVelocity.y });
 			return g_pGimmicks[i];
 		}
@@ -284,8 +323,19 @@ Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotatio
 	return nullptr;
 }
 
-OverlapContext CheckOverlap(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, float rotation)
+OverlapContext CheckOverlap(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, float rotation, bool isOku)
 {
+	b2WorldId worldId;
+	if (isOku)
+	{
+		worldId = g_worldOku;
+
+	}
+	else
+	{
+		worldId = g_worldId;
+	}
+
 	//仮想の物体を作成
 	b2Polygon box = b2MakeBox(size.x * 0.5f, size.y * 0.5f);
 	b2ShapeProxy proxy = b2MakeOffsetProxy(
@@ -300,7 +350,7 @@ OverlapContext CheckOverlap(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, 
 
 	//当たり判定を行う
 	b2World_OverlapShape(
-		g_worldId,
+		worldId,
 		{ 0.0f,0.0f },
 		&proxy,
 		filter,
@@ -373,6 +423,7 @@ void Run(void)
 	constexpr int subStepCount = 6;
 
 	b2World_Step(g_worldId, timeStep, subStepCount);
+	b2World_Step(g_worldOku, timeStep, subStepCount);
 
 	//ここまで
 	//-------------------------------------
@@ -384,7 +435,14 @@ void Run(void)
 			continue;
 		}
 
-		gimmick->Update(g_worldId);
+		if (gimmick->GetIsOku())
+		{
+			gimmick->Update(g_worldOku);
+		}
+		else
+		{
+			gimmick->Update(g_worldId);
+		}
 	}
 }
 
@@ -394,13 +452,13 @@ void LoadStageData(STAGE_ID id)
 	switch (id)
 	{
 	case STAGE_ID::TUTORIAL:
-		stageData.open(L"StageData\\stage_000.txt");
+		stageData.open(L"StageData\\stage_001.txt");
 		break;
 	case STAGE_ID::STAGE_1:
 		stageData.open(L"StageData\\stage_000.txt");
 		break;
 	case STAGE_ID::STAGE_2:
-		stageData.open(L"StageData\\stage_002.txt");
+		stageData.open(L"StageData\\stage_000.txt");
 		break;
 	case STAGE_ID::STAGE_3:
 		stageData.open(L"StageData\\stage_000.txt");
@@ -436,6 +494,7 @@ void LoadStageData(STAGE_ID id)
 	//重力設定
 	world.gravity = g_gravity;
 	g_worldId = b2CreateWorld(&world);
+	g_worldOku = b2CreateWorld(&world);
 
 
 	//ここまで
@@ -450,6 +509,7 @@ void LoadStageData(STAGE_ID id)
 		int type;
 		XMFLOAT2 position;
 		float rotation;
+		int isOku;
 
 		ss2 >> type;
 		ss2 >> comma;
@@ -458,9 +518,18 @@ void LoadStageData(STAGE_ID id)
 		ss2 >> position.y;
 		ss2 >> comma;
 		ss2 >> rotation;
+		ss2 >> comma;
+		ss2 >> isOku;
 		ss2 >> enter;
 
-		SetGimmick((GIMMICK_TYPE)type, position, rotation);
+		if (isOku == 0)
+		{
+			SetGimmick((GIMMICK_TYPE)type, position, rotation, false);
+		}
+		else
+		{
+			SetGimmick((GIMMICK_TYPE)type, position, rotation, true);
+		}
 	};
 
 

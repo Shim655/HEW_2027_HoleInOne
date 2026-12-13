@@ -11,6 +11,7 @@
 #pragma once
 #include <DirectXMath.h>
 
+constexpr float OFFSET_OKU = 1.0f / 2.0f;
 
 void InitializeCamera(void);
 void UpdateCamera(void);

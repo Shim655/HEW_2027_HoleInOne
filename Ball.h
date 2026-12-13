@@ -20,7 +20,6 @@ public:
 	void Initialize() override;
 	void Finalize() override;
 	void Update(b2WorldId worldId) override;
-	void Draw() const override;
 	void Reset(void) override;
 
 private:
