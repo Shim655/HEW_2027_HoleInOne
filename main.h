@@ -36,6 +36,7 @@ enum class SCENE
 	NONE,
 	TITLE,
 	STAGE_SELECT,
+	SCENE_ANIM,
 	GAME,
 	RESULT
 };

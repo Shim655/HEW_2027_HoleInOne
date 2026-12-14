@@ -16,6 +16,8 @@ enum FADE_STATE {
 	FADE_NONE = 0,	//動いてない
 	FADE_OUT,		//フェードアウト
 	FADE_IN,		//フェードイン
+	FADE_CLOSEANIM,	//閉まるアニメーション
+	FADE_OPENANIM,	//開くアニメーション
 	FADE_MAX		//
 };
 
@@ -38,6 +40,8 @@ void DrawSpriteUVScroll(
 	unsigned int texNo);
 
 void StartFade(SCENE next);
+
+void NextFadeAnimation(void);
 
 FADE_STATE GetFade(void);
 
