@@ -13,7 +13,6 @@
 #include "text.h"
 #include "stage.h"
 
-float eee = 0.0f;
 BlockSpeedBreakable::BlockSpeedBreakable()
 	:Gimmick(GIMMICK_TYPE::BLOCK_BREAKABLE)
 {
@@ -70,7 +69,7 @@ void BlockSpeedBreakable::Update(b2WorldId worldId)
 		//二次元ベクトルの速さを求める
 		float ballSpeed = sqrtf(ballVelocity.x * ballVelocity.x + ballVelocity.y * ballVelocity.y);
 
-		eee = ballSpeed;
+		m_collisionSpeed = ballSpeed;
 		//速さが基準値を超えていたら壊す
 		if (ballSpeed >= BREAK_SPEED)
 		{
@@ -93,7 +92,7 @@ void BlockSpeedBreakable::Draw() const
 		GetColor(),
 		GetIsOku());
 
-	DrawSpriteText(L"count " + std::to_wstring(eee), GameObject::GetPosition());
+	DrawSpriteText(L"count " + std::to_wstring(m_collisionSpeed), GameObject::GetPosition());
 }
 
 void BlockSpeedBreakable::Reset(void)

@@ -28,4 +28,6 @@ private:
 	static constexpr DirectX::XMFLOAT2 BLOCK_SIZE = { 200.0f,50.0f };
 	static constexpr float BREAK_SPEED = 50.0f;
 
+	//Õ“Ë‚³‚ê‚½‚Ì‘¬“x‚ğ•\¦‚·‚é‚½‚ß‚É•Û
+	float m_collisionSpeed = 0.0f;
 };
