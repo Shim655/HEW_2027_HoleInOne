@@ -23,6 +23,7 @@ void InitializeGameScene(void)
 	//選択したステージIDに応じたステージを初期化
 	InitializeStage(stageId);
 
+
 	InitializeStagePlayer();
 
 	InitializeItemSlider();
