@@ -57,9 +57,16 @@ void JumpingPlatform::Update(b2WorldId worldId)
 	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
 	{
 		const b2BodyId ball = gimmickHit->GetRigidBody()->GetBodyID();
+
 		const b2Vec2 ballVelocity = b2Body_GetLinearVelocity(ball);
 
-		b2Body_SetLinearVelocity(ball, { ballVelocity.x,-500.0f });
+		const float blockRotation = GameObject::GetRotation();
+
+		//ゲームオブジェクトクラスの回転をもとに計算 y は今のところ、無いも同然のものとしています
+		b2Vec2 velocity = { 1000.0f * sin(blockRotation), -1000.0f * cos(blockRotation) };
+
+		//b2Body_SetLinearVelocity(ball, { velocity.x,velocity.y });
+		b2Body_SetLinearVelocity(ball, {ballVelocity.x + velocity.x,ballVelocity.y + velocity.y});
 
 		m_se.PlaySE();
 	}

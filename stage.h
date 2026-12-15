@@ -61,6 +61,7 @@ void DrawStage(void);
 void DeleteGimmick(b2BodyId bodyId);
 void DeleteAllStageGimmicks(void);
 STAGE_STATE GetStageState(void);
+void RunToSettingState();
 
 //セットしたギミックのポインターを返す
 Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotation, bool isOku, DirectX::XMFLOAT2 linearVelocity = { 0.0f,0.0f });

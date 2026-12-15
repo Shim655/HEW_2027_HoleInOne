@@ -53,6 +53,8 @@ SOFTWARE.
 #include "BlockBreakable.h"
 #include "BallBounce.h"
 #include "Warp.h"
+#include "BlockSpeedBreakable.h"
+#include "BlockSpike.h"
 #include "stage.h"
 #include "StageData.h"
 #include "text.h"
@@ -77,7 +79,6 @@ static b2Vec2 g_gravity{ 0.0f,0.0f };
 //ここからプロトタイプ宣言
 static void Setting(void);
 static void Run(void);
-static void RunToSettingState(void);
 static void LoadStageData(STAGE_ID id);
 static bool OverlapCallback(b2ShapeId shapeID, void* context);
 
@@ -88,6 +89,8 @@ void InitializeStage(STAGE_ID id)
 {
 	LoadStageData(id);
 
+	SetGimmick(GIMMICK_TYPE::BLOCK_SPIKE, { 300.0f,500.0f }, 30.0f,false);
+	
 	//SetGimmick(GIMMICK_TYPE::BLOCK_BREAKABLE, { 300.0f,500.0f }, 0.0f);
 
 	//SetGimmick(GIMMICK_TYPE::BALL_BOUNCE, { 600.0f,400.0f }, 0.0f);
@@ -306,6 +309,11 @@ Gimmick* SetGimmick(GIMMICK_TYPE type, DirectX::XMFLOAT2 position, float rotatio
 			break;
 		case GIMMICK_TYPE::BALL_BOUNCE:
 			g_pGimmicks[i] = new BallBounce(worldId, position, rotation);
+			break;
+		case GIMMICK_TYPE::BLOCK_SPEED_BREAKABLE:
+			g_pGimmicks[i] = new BlockSpeedBreakable(worldId, position, rotation);
+		case GIMMICK_TYPE::BLOCK_SPIKE:
+			g_pGimmicks[i] = new BlockSpike(worldId, position, rotation);
 			break;
 		default:
 			break;
