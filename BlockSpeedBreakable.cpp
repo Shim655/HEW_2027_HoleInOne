@@ -14,7 +14,7 @@
 #include "stage.h"
 
 BlockSpeedBreakable::BlockSpeedBreakable()
-	:Gimmick(GIMMICK_TYPE::BLOCK_BREAKABLE)
+	:Gimmick(GIMMICK_TYPE::BLOCK_SPEED_BREAKABLE)
 {
 	GameObject::SetSize(BLOCK_SIZE);
 }
