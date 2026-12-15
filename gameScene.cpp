@@ -10,9 +10,13 @@
 */
 #include "camera.h"
 #include "worldMap.h"
-#include "stage.h"
-#include "stagePlayer.h"
+//#include "stage.h"
+//#include "stagePlayer.h"
 #include "itemSlider.h"
+#include "Stage_Split.h"
+
+static Stage_* g_stage{ nullptr };
+
 void InitializeGameScene(void)
 {
 	InitializeCamera();
@@ -21,43 +25,83 @@ void InitializeGameScene(void)
 	const STAGE_ID stageId = GetSelectStageId();
 
 	//選択したステージIDに応じたステージを初期化
-	InitializeStage(stageId);
+	switch (stageId)
+	{
+	case STAGE_ID::TUTORIAL:
+		g_stage = new Stage_Split;
+		g_stage->InitializeStage(L"StageData\\stage_001.txt");
+		break;
 
+	case STAGE_ID::STAGE_1:
+		g_stage = new Stage_Split;
+		g_stage->InitializeStage(L"StageData\\stage_001.txt");
 
-	InitializeStagePlayer();
+		break;
 
+	case STAGE_ID::STAGE_2:
+		g_stage = new Stage_Split;
+		g_stage->InitializeStage(L"StageData\\stage_001.txt");
+
+		break;
+
+	case STAGE_ID::STAGE_3:
+		g_stage = new Stage_Split;
+		g_stage->InitializeStage(L"StageData\\stage_001.txt");
+
+		break;
+
+	case STAGE_ID::STAGE_4:
+		g_stage = new Stage_Split;
+		g_stage->InitializeStage(L"StageData\\stage_001.txt");
+
+		break;
+
+	default:
+		break;
+	}
+
+	g_stage->InitializePlayer();
 	InitializeItemSlider();
 }
 
 void FinalizeGameScene(void)
 {
-	FinalizeStage();
-	FinalizeStagePlayer();
+	g_stage->FinalizeStage();
+	g_stage->FinalizePlayer();
+	delete g_stage;
+	g_stage = nullptr;
+
 	FinalizeItemSlider();
 }
 
 void UpdateGameScene(void)
 {
 	UpdateCamera();
-	if (GetStageState() == STAGE_STATE::SETTING)
+	
+	if (g_stage->GetStageState() == Stage_::STATE::SETTING)
 	{
-		UpdateStagePlayer();
-
+		g_stage->UpdatePlayer();
 		UpdateItemSlider();
 	}
-	UpdateStage();
+	g_stage->UpdateStage();
 }
 
 void DrawGameScene(void)
 {
-	DrawStage();
-	if (GetStageState() == STAGE_STATE::SETTING)
+	g_stage->DrawStage();
+
+	if (g_stage->GetStageState() == Stage_::STATE::SETTING)
 	{
 		if (GetItemSliderState() == ITEMSLIDER_STATE::NONE)
 		{
-			DrawStagePlayer();
+			g_stage->DrawPlayer();
 		}
 
 		DrawItemSlider();
 	}
+}
+
+Stage_* GetStage(void)
+{
+	return g_stage;
 }

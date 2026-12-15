@@ -17,7 +17,8 @@
 #include "JumpingPlatform.h"
 #include "Split.h"
 #include "Boost.h"
-#include "stagePlayer.h"
+//#include "stagePlayer.h"
+#include "gameScene.h"
 
 #include "sprite.h"
 
@@ -108,7 +109,8 @@ static void SelectToNone()
 	if (g_lastSelect != GIMMICK_TYPE::NONE)
 	{
 		//最後に選択したTypeでプレイヤーを初期化
-		PlayerGetGimmick(g_lastSelect);
+		//PlayerGetGimmick(g_lastSelect);
+		GetStage()->PlayerGetGimmick(g_lastSelect);
 	}
 
 	//スライダー終了

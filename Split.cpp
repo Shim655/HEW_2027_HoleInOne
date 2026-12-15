@@ -9,7 +9,8 @@
 * +-------------------------------------+
 */
 #include "Split.h"
-#include "stage.h"
+//#include "stage.h"
+#include "gameScene.h"
 using namespace DirectX;
 
 Split::Split()
@@ -59,11 +60,12 @@ void Split::Update(b2WorldId worldId)
 	Gimmick* gimmickHit = HitCheck(worldId);
 	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
 	{
+		Stage_* stage = GetStage();
 		const XMFLOAT2 position = gimmickHit->GetRigidBody()->GetPosition();
 		const bool isOku = GetIsOku();
 
-		Gimmick* ball_1 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, isOku, { 70.0f,-250.0f });
-		Gimmick* ball_2 = SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, isOku, { -70.0f,-250.0f });
+		Gimmick* ball_1 = stage->SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, isOku, { 70.0f,-250.0f });
+		Gimmick* ball_2 = stage->SetGimmick(GIMMICK_TYPE::BALL, { position.x,position.y - 15.0f }, 0.0f, isOku, { -70.0f,-250.0f });
 		if (ball_1 && ball_2)
 		{
 			ball_1->SetOriginal(false);

@@ -9,8 +9,11 @@
 * +-------------------------------------+
 */
 #pragma once
+#include "Stage_.h"
 
 void InitializeGameScene(void);
 void FinalizeGameScene(void);
 void UpdateGameScene(void);
 void DrawGameScene(void);
+
+Stage_* GetStage(void);

@@ -162,6 +162,7 @@
     <ClCompile Include="stagePlayer.cpp" />
     <ClCompile Include="stageSelectScene.cpp" />
     <ClCompile Include="Stage_.cpp" />
+    <ClCompile Include="Stage_Split.cpp" />
     <ClCompile Include="text.cpp" />
     <ClCompile Include="texture.cpp" />
     <ClCompile Include="titleScene.cpp" />

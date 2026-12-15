@@ -9,7 +9,8 @@
 * +-------------------------------------+
 */
 #include "Warp.h"
-#include "stage.h"
+//#include "stage.h"
+#include "gameScene.h"
 using namespace DirectX;
 
 Warp::Warp()
@@ -67,7 +68,7 @@ void Warp::Update(b2WorldId worldId)
 	Gimmick* gimmickHit = HitCheck(worldId);
 	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
 	{
-		Gimmick* newBall = SetGimmick(GIMMICK_TYPE::BALL, GetPosition(), 0.0f, !GetIsOku());
+		Gimmick* newBall = GetStage()->SetGimmick(GIMMICK_TYPE::BALL, GetPosition(), 0.0f, !GetIsOku());
 		newBall->SetOriginal(false);
 
 
