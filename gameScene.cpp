@@ -13,7 +13,11 @@
 //#include "stage.h"
 //#include "stagePlayer.h"
 #include "itemSlider.h"
+#include "Stage_Tutorial.h"
 #include "Stage_Split.h"
+#include "Stage_Mirror.h"
+#include "Stage_Warp.h"
+#include "Stage_Final.h"
 
 static Stage_* g_stage{ nullptr };
 
@@ -28,32 +32,28 @@ void InitializeGameScene(void)
 	switch (stageId)
 	{
 	case STAGE_ID::TUTORIAL:
-		g_stage = new Stage_Split;
+		g_stage = new Stage_Tutorial;
 		g_stage->InitializeStage(L"StageData\\stage_001.txt");
 		break;
 
 	case STAGE_ID::STAGE_1:
 		g_stage = new Stage_Split;
 		g_stage->InitializeStage(L"StageData\\stage_001.txt");
-
 		break;
 
 	case STAGE_ID::STAGE_2:
-		g_stage = new Stage_Split;
+		g_stage = new Stage_Mirror;
 		g_stage->InitializeStage(L"StageData\\stage_001.txt");
-
 		break;
 
 	case STAGE_ID::STAGE_3:
-		g_stage = new Stage_Split;
+		g_stage = new Stage_Warp;
 		g_stage->InitializeStage(L"StageData\\stage_001.txt");
-
 		break;
 
 	case STAGE_ID::STAGE_4:
-		g_stage = new Stage_Split;
+		g_stage = new Stage_Final;
 		g_stage->InitializeStage(L"StageData\\stage_001.txt");
-
 		break;
 
 	default:

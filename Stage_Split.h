@@ -12,9 +12,7 @@
 #pragma once
 #include "Stage_.h"
 
-class Stage_Split :public Stage_
+class Stage_Split : public Stage_
 {
-public:
 
-private:
 };

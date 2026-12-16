@@ -162,7 +162,11 @@
     <ClCompile Include="stagePlayer.cpp" />
     <ClCompile Include="stageSelectScene.cpp" />
     <ClCompile Include="Stage_.cpp" />
+    <ClCompile Include="Stage_Final.cpp" />
+    <ClCompile Include="Stage_Mirror.cpp" />
     <ClCompile Include="Stage_Split.cpp" />
+    <ClCompile Include="Stage_Tutorial.cpp" />
+    <ClCompile Include="Stage_Warp.cpp" />
     <ClCompile Include="text.cpp" />
     <ClCompile Include="texture.cpp" />
     <ClCompile Include="titleScene.cpp" />
@@ -234,7 +238,11 @@
     <ClInclude Include="stagePlayer.h" />
     <ClInclude Include="stageSelectScene.h" />
     <ClInclude Include="Stage_.h" />
+    <ClInclude Include="Stage_Final.h" />
+    <ClInclude Include="Stage_Mirror.h" />
     <ClInclude Include="Stage_Split.h" />
+    <ClInclude Include="Stage_Tutorial.h" />
+    <ClInclude Include="Stage_Warp.h" />
     <ClInclude Include="text.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="titleScene.h" />

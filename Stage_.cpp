@@ -31,6 +31,7 @@
 #include "gamePadControl.h"
 #include "sprite.h"
 #include "camera.h"
+#include "main.h"
 using namespace DirectX;
 
 void Stage_::InitializeStage(const wchar_t* fileName)
@@ -698,6 +699,11 @@ void Stage_::KeyboardPlayer(void)
 			}
 		}
 	}
+
+#ifdef _DEBUG
+	
+#endif // _DEBUG
+
 }
 
 XMFLOAT2 Stage_::GetMousePositionByCamera(bool isOku)
