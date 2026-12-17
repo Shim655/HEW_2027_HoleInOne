@@ -55,17 +55,17 @@ void JumpingPlatform::Finalize()
 
 void JumpingPlatform::Update(b2WorldId worldId)
 {
-	if (m_sheikCurrentTime > 0.0f)
+	if (m_shakeCurrentTime > 0.0f)
 	{
-		m_sheikCurrentTime -= 0.05f;
+		m_shakeCurrentTime -= 0.05f;
 
-		if (m_sheikCurrentTime < 0.0f)
+		if (m_shakeCurrentTime < 0.0f)
 		{
-			m_sheikCurrentTime = 0.0f;
+			m_shakeCurrentTime = 0.0f;
 		}
 	}
 
-	m_sheikPower *= 0.9f;
+	m_shakePower *= 0.9f;
 
 	const Gimmick* gimmickHit = HitCheck(worldId);
 	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
@@ -82,9 +82,9 @@ void JumpingPlatform::Update(b2WorldId worldId)
 		//b2Body_SetLinearVelocity(ball, { velocity.x,velocity.y });
 		b2Body_SetLinearVelocity(ball, {ballVelocity.x + velocity.x,ballVelocity.y + velocity.y});
 
-		m_sheikCurrentTime = SHEIK_TIME;
+		m_shakeCurrentTime = SHAKE_TIME;
 
-		m_sheikPower = SHEIK_LENGTH;
+		m_shakePower = SHAKE_LENGTH;
 
 		m_se.PlaySE();
 	}
@@ -98,9 +98,9 @@ void JumpingPlatform::Draw() const
 
 	XMFLOAT2 position = {rigidBody->GetPosition().x,rigidBody->GetPosition().y};
 
-	if (m_sheikCurrentTime > 0.0f)
+	if (m_shakeCurrentTime > 0.0f)
 	{
-		position.y +=  (sinf(m_sheikCurrentTime) * m_sheikPower);
+		position.y +=  sinf(m_shakeCurrentTime) * m_shakePower;
 	}
 
 
