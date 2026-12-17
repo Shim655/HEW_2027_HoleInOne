@@ -9,6 +9,7 @@
 * +-------------------------------------+
 */
 #include "JumpingPlatform.h"
+#include "sprite.h"
 using namespace DirectX;
 
 
@@ -39,6 +40,7 @@ JumpingPlatform::JumpingPlatform(b2WorldId worldId, DirectX::XMFLOAT2 position, 
 
 	const RigidBody* rigidBody = GameObject::GetRigidBody();
 	b2CreatePolygonShape(rigidBody->GetBodyID(), &shape, &boxPolygon);
+
 }
 
 void JumpingPlatform::Initialize()
@@ -53,6 +55,18 @@ void JumpingPlatform::Finalize()
 
 void JumpingPlatform::Update(b2WorldId worldId)
 {
+	if (m_sheikCurrentTime > 0.0f)
+	{
+		m_sheikCurrentTime -= 0.05f;
+
+		if (m_sheikCurrentTime < 0.0f)
+		{
+			m_sheikCurrentTime = 0.0f;
+		}
+	}
+
+	m_sheikPower *= 0.9f;
+
 	const Gimmick* gimmickHit = HitCheck(worldId);
 	if (gimmickHit != nullptr && gimmickHit->GetGimmickType() == GIMMICK_TYPE::BALL)
 	{
@@ -68,6 +82,33 @@ void JumpingPlatform::Update(b2WorldId worldId)
 		//b2Body_SetLinearVelocity(ball, { velocity.x,velocity.y });
 		b2Body_SetLinearVelocity(ball, {ballVelocity.x + velocity.x,ballVelocity.y + velocity.y});
 
+		m_sheikCurrentTime = SHEIK_TIME;
+
+		m_sheikPower = SHEIK_LENGTH;
+
 		m_se.PlaySE();
 	}
+}
+
+
+
+void JumpingPlatform::Draw() const
+{
+	const RigidBody* rigidBody = GameObject::GetRigidBody();
+
+	XMFLOAT2 position = {rigidBody->GetPosition().x,rigidBody->GetPosition().y};
+
+	if (m_sheikCurrentTime > 0.0f)
+	{
+		position.y +=  (sinf(m_sheikCurrentTime) * m_sheikPower);
+	}
+
+
+	DrawSpriteScroll(
+		position,
+		GameObject::GetSize(),
+		rigidBody->GetRotation(),
+		GameObject::GetTextureID(),
+		GetColor(),
+		GetIsOku());
 }
