@@ -30,7 +30,7 @@
 #include "mouse.h"
 #include "gamePadControl.h"
 #include "sprite.h"
-#include "camera.h"
+#include "Camera.h"
 #include "main.h"
 using namespace DirectX;
 
@@ -564,7 +564,7 @@ void Stage_::ControllerPlayer(void)
 	//以下、カメラ処理
 	//プレイヤー(アイコン)がカメラの外に出ると、カメラ内の位置に補正する
 
-	const XMFLOAT3 cameraOffset = GetCameraOffset();
+	const XMFLOAT3 cameraOffset = GetCamera()->GetOffset();
 
 
 	XMFLOAT2 playerPosition = m_playerIcon.GetPosition();
@@ -711,7 +711,7 @@ XMFLOAT2 Stage_::GetMousePositionByCamera(bool isOku)
 	XMFLOAT2 playerPosition;
 	//マウスの座標をカメラに合わせて補正
 	const XMINT2 mousePosition = GetMousePosition();
-	XMFLOAT3 cameraOffset = GetCameraOffset();
+	XMFLOAT3 cameraOffset = GetCamera()->GetOffset();
 	if (isOku)
 	{
 		cameraOffset.x *= OFFSET_OKU;

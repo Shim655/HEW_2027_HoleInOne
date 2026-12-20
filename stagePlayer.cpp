@@ -10,7 +10,7 @@
 */
 #include "main.h"
 #include "sprite.h"
-#include "camera.h"
+#include "Camera.h"
 #include "keyboard.h"
 #include "mouse.h"
 #include "Gimmick.h"
@@ -136,7 +136,7 @@ XMFLOAT2 GetMousePositionByCamera(void)
 	XMFLOAT2 playerPosition;
 	//マウスの座標をカメラに合わせて補正
 	const XMINT2 mousePosition = GetMousePosition();
-	XMFLOAT3 cameraOffset = GetCameraOffset();
+	XMFLOAT3 cameraOffset = GetCamera()->GetOffset();
 	if (g_settingOku)
 	{
 		cameraOffset.x *= OFFSET_OKU;
@@ -274,7 +274,7 @@ void ControllerPlayer()
 	//以下、カメラ処理
 	//プレイヤー(アイコン)がカメラの外に出ると、カメラ内の位置に補正する
 
-	const XMFLOAT3 cameraOffset = GetCameraOffset();
+	const XMFLOAT3 cameraOffset = GetCamera()->GetOffset();
 
 
 	XMFLOAT2 playerPosition = g_playerIcon.GetPosition();

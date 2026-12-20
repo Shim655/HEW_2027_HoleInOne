@@ -37,7 +37,7 @@ MIT License
 #include <memory>
 #include <string>
 #include "renderer.h"
-#include "camera.h"
+#include "Camera.h"
 using namespace DirectX;
 
 
@@ -80,7 +80,7 @@ void DrawSpriteText(const std::wstring& text, XMFLOAT2 position, float scale, XM
 void DrawSpriteTextScroll(const std::wstring& text, XMFLOAT2 position, float scale, float rotation, XMFLOAT4 color)
 {
 	//ƒJƒƒ‰
-	const XMFLOAT3 camera = GetCameraOffset();
+	const XMFLOAT3 camera = GetCamera()->GetOffset();
 	const float centerX = SCREEN_WIDTH * 0.5f;
 	const float centerY = SCREEN_HEIGHT * 0.5f;
 	position.x += camera.x;

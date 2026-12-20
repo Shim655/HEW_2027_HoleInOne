@@ -141,7 +141,8 @@
     <ClCompile Include="BlockSpeedBreakable.cpp" />
     <ClCompile Include="BlockSpike.cpp" />
     <ClCompile Include="Boost.cpp" />
-    <ClCompile Include="camera.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="Camera_WorldMap.cpp" />
     <ClCompile Include="color.cpp" />
     <ClCompile Include="fade.cpp" />
     <ClCompile Include="GameObject.cpp" />
@@ -194,7 +195,8 @@
     <ClInclude Include="Box2D\math_functions.h" />
     <ClInclude Include="Box2D\math_types.h" />
     <ClInclude Include="Box2D\types.h" />
-    <ClInclude Include="camera.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="Camera_WorldMap.h" />
     <ClInclude Include="color.h" />
     <ClInclude Include="DirectXTK\Audio.h" />
     <ClInclude Include="DirectXTK\BufferHelpers.h" />

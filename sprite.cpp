@@ -195,7 +195,7 @@ void DrawSpriteZoom(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, float ro
 	GetDeviceContext()->Unmap(g_pVertexBuffer, 0);
 
 	//カメラ
-	const XMFLOAT3 camera = GetCameraOffset();
+	const XMFLOAT3 camera = GetCamera()->GetOffset();
 	//const float centerX = SCREEN_WIDTH * 0.5f;
 	//const float centerY = SCREEN_HEIGHT * 0.5f;
 	//position.x = centerX + (position.x - centerX) * camera.z;
@@ -225,7 +225,7 @@ void DrawSpriteCirclePercentScroll(XMFLOAT2 position, float radius, int percent,
 	SetTexture(textureID);
 
 	//カメラ
-	const XMFLOAT3 camera = GetCameraOffset();
+	const XMFLOAT3 camera = GetCamera()->GetOffset();
 	const float centerX = SCREEN_WIDTH * 0.5f;
 	const float centerY = SCREEN_HEIGHT * 0.5f;
 	position.x += camera.x;
@@ -419,7 +419,7 @@ void DrawSpriteAnimeScroll(XMFLOAT2 position, XMFLOAT2 size, float rotation, con
 void SetCameraScroll(XMFLOAT2& position, XMFLOAT2& size)
 {
 	//カメラ
-	const XMFLOAT3 camera = GetCameraOffset();
+	const XMFLOAT3 camera = GetCamera()->GetOffset();
 	const float centerX = SCREEN_WIDTH * 0.5f;
 	const float centerY = SCREEN_HEIGHT * 0.5f;
 	position.x += camera.x;
@@ -432,7 +432,7 @@ void SetCameraScroll(XMFLOAT2& position, XMFLOAT2& size)
 
 void SetCameraScrollOku(XMFLOAT2& position, XMFLOAT2& size)
 {
-	XMFLOAT3 camera = GetCameraOffset();
+	XMFLOAT3 camera = GetCamera()->GetOffset();
 	camera.x *= OFFSET_OKU;
 	camera.y *= OFFSET_OKU;
 	camera.z *= OFFSET_OKU;

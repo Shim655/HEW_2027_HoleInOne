@@ -8,7 +8,8 @@
 *
 * +-------------------------------------+
 */
-#include "camera.h"
+#include "main.h"
+#include "Camera.h"
 #include "worldMap.h"
 //#include "stage.h"
 //#include "stagePlayer.h"
@@ -23,7 +24,7 @@ static Stage_* g_stage{ nullptr };
 
 void InitializeGameScene(void)
 {
-	InitializeCamera();
+	InitializeCamera(SCENE::GAME);
 
 	//選択したステージのIDを取得
 	const STAGE_ID stageId = GetSelectStageId();
@@ -72,6 +73,7 @@ void FinalizeGameScene(void)
 	g_stage = nullptr;
 
 	FinalizeItemSlider();
+	FinalizeCamera();
 }
 
 void UpdateGameScene(void)

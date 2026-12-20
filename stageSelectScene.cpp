@@ -8,26 +8,26 @@
 *
 * +-------------------------------------+
 */
-#include "camera.h"
+#include "main.h"
+#include "Camera.h"
 #include "worldMap.h"
 
 void InitializeStageSelectScene(void)
 {
-	InitializeCamera();
-	
+	InitializeCamera(SCENE::STAGE_SELECT);
+
 	InitializeWorldMap();
 }
 
 void FinalizeStageSelectScene(void)
 {
 	FinalizeWorldMap();
-
+	FinalizeCamera();
 }
 
 void UpdateStageSelectScene(void)
 {
-	//UpdateCamera();
-	
+	UpdateCamera();
 	UpdateWorldMap();
 
 }
