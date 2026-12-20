@@ -64,7 +64,8 @@ protected:
 
 	virtual void Setting(void);
 	virtual void Run(void);
-	void RunToSettingState(void);
+	virtual void RunToSettingState(void);
+
 
 	virtual void ControllerPlayer(void);
 	virtual void KeyboardPlayer(void);
@@ -75,18 +76,19 @@ protected:
 
 	void DeleteGimmick(b2BodyId bodyId);
 
+	Gimmick* m_pGimmicks[MAX_GIMMICK]{ nullptr };
+	Gimmick* m_pPlayer{ nullptr };
 
+	b2WorldId m_worldId;
 private:
 	static bool OverlapCallback(b2ShapeId shapeID, void* context);
 
 
 	//ステージ
-	b2WorldId m_worldId;
+	
 	b2WorldId m_worldOku;
-	Gimmick* m_pGimmicks[MAX_GIMMICK]{ nullptr };
 	STATE m_stageState{ STATE::SETTING };
 
 	//プレイヤー
-	Gimmick* m_pPlayer{ nullptr };
 	GameObject m_playerIcon;
 };
